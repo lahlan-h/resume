@@ -1,0 +1,52 @@
+.styleguide-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.styleguide-swatch {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--font-size-small);
+}
+
+.styleguide-swatch__chip {
+  height: 72px;
+  border: var(--border-width) solid var(--color-border);
+}
+
+.styleguide-swatch code,
+.styleguide-ideas {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+}
+
+.styleguide-type-row {
+  display: grid;
+  gap: var(--space-1);
+  overflow-wrap: anywhere;
+}
+
+.styleguide-timeline-card {
+  flex: 1 1 320px;
+  max-width: 480px;
+}
+
+.styleguide-wall-window {
+  height: 60vh;
+  border: var(--border-chunky);
+}
+
+.styleguide-wall-only {
+  display: grid;
+  place-items: end start;
+  min-height: 70vh;
+}
+
+.styleguide-ideas {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: var(--space-5);
+}
