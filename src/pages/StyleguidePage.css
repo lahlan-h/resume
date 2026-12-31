@@ -44,6 +44,15 @@
   min-height: 70vh;
 }
 
+.styleguide-wall-controls {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.styleguide-wall-controls .styleguide-row {
+  gap: var(--space-3);
+}
+
 .styleguide-ideas {
   display: grid;
   gap: var(--space-2);

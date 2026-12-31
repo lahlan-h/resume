@@ -1,9 +1,11 @@
 import { useState } from 'react'
+import { useOutletContext } from 'react-router-dom'
 import type { AccentTone } from '../components/accentTone'
 import { Badge } from '../components/Badge'
 import { PixelButton } from '../components/PixelButton'
 import { PixelCard } from '../components/PixelCard'
 import { Placeholder } from '../components/Placeholder'
+import type { GlyphWallReviewContext } from '../components/SiteLayout'
 import { Timeline, TimelineEntryCard, TimelineYearMarker } from '../components/Timeline'
 import type { TimelineEntry } from '../content/types'
 import './StyleguidePage.css'
@@ -18,9 +20,7 @@ const PALETTE_TOKENS = [
   { tokenName: '--color-accent-amber', role: 'Focus, hover, placeholders' },
   { tokenName: '--color-accent-cyan', role: 'Links, projects' },
   { tokenName: '--color-accent-pink', role: 'Random stuff' },
-  { tokenName: '--glyph-wall-color-dim', role: 'Wall glyphs, dim' },
-  { tokenName: '--glyph-wall-color-mid', role: 'Wall glyphs, mid' },
-  { tokenName: '--glyph-wall-color-bright', role: 'Wall glyphs, bright' },
+  { tokenName: '--glyph-wall-ink-color', role: 'Wall glyph ink, shown at low opacity' },
 ]
 
 const TYPE_SCALE_SAMPLES = [
@@ -59,15 +59,64 @@ const IDEAS_TO_TRY = [
   'A light "paper terminal" palette as an alternative theme.',
 ]
 
+/** The two wall choices that are still Lachlan's to make. Remove this once both are settled. */
+function GlyphWallReviewControls() {
+  const { glyphWallVariant, setGlyphWallVariant } = useOutletContext<GlyphWallReviewContext>()
+  const { glyphSetName, areRestingGlyphsVisible } = glyphWallVariant
+  return (
+    <div className="styleguide-wall-controls">
+      <div className="styleguide-row" role="group" aria-label="Glyph set">
+        <span className="mono-label">Glyph set</span>
+        <PixelButton
+          variant={glyphSetName === 'codeSymbols' ? 'primary' : 'secondary'}
+          isPressed={glyphSetName === 'codeSymbols'}
+          onClick={() => setGlyphWallVariant({ ...glyphWallVariant, glyphSetName: 'codeSymbols' })}
+        >
+          Code symbols
+        </PixelButton>
+        <PixelButton
+          variant={glyphSetName === 'lettersAndDigits' ? 'primary' : 'secondary'}
+          isPressed={glyphSetName === 'lettersAndDigits'}
+          onClick={() => setGlyphWallVariant({ ...glyphWallVariant, glyphSetName: 'lettersAndDigits' })}
+        >
+          Letters and digits
+        </PixelButton>
+      </div>
+      <div className="styleguide-row" role="group" aria-label="Glyphs outside the drifting light">
+        <span className="mono-label">Outside the light</span>
+        <PixelButton
+          variant={areRestingGlyphsVisible ? 'primary' : 'secondary'}
+          isPressed={areRestingGlyphsVisible}
+          onClick={() => setGlyphWallVariant({ ...glyphWallVariant, areRestingGlyphsVisible: true })}
+        >
+          Faintly visible
+        </PixelButton>
+        <PixelButton
+          variant={areRestingGlyphsVisible ? 'secondary' : 'primary'}
+          isPressed={!areRestingGlyphsVisible}
+          onClick={() => setGlyphWallVariant({ ...glyphWallVariant, areRestingGlyphsVisible: false })}
+        >
+          Hidden
+        </PixelButton>
+      </div>
+    </div>
+  )
+}
+
 export function StyleguidePage() {
   const [isWallOnlyViewActive, setIsWallOnlyViewActive] = useState(false)
 
   if (isWallOnlyViewActive) {
     return (
       <div className="styleguide-wall-only">
-        <PixelButton variant="secondary" onClick={() => setIsWallOnlyViewActive(false)}>
-          Show styleguide
-        </PixelButton>
+        <PixelCard className="stack">
+          <GlyphWallReviewControls />
+          <div>
+            <PixelButton variant="ghost" onClick={() => setIsWallOnlyViewActive(false)}>
+              Show styleguide
+            </PixelButton>
+          </div>
+        </PixelCard>
       </div>
     )
   }
@@ -178,11 +227,15 @@ export function StyleguidePage() {
 
       <section className="stack" aria-labelledby="styleguide-background">
         <h2 id="styleguide-background">Background</h2>
-        <p>
-          The glyph wall on its own. Glyphs fade out and back in at random; nothing responds to the cursor, clicks or
-          scrolling. It pauses when the tab is hidden and holds a static frame under reduced motion. Tune it in{' '}
-          <code>src/components/GlyphWall.tsx</code>.
-        </p>
+        <PixelCard className="stack">
+          <p>
+            The glyph wall on its own. Every cell swaps to a new character about once a second, each at its own pace,
+            and a slow drifting light brightens patches of the wall. Nothing responds to the cursor, clicks or
+            scrolling. It pauses when the tab is hidden and holds a static frame under reduced motion. Tune it in{' '}
+            <code>src/components/glyphWallSettings.ts</code> and the <code>--glyph-wall-*</code> tokens.
+          </p>
+          <GlyphWallReviewControls />
+        </PixelCard>
         <div className="styleguide-wall-window" role="img" aria-label="Window showing the glyph wall with no content over it" />
         <div>
           <PixelButton variant="secondary" onClick={() => setIsWallOnlyViewActive(true)}>

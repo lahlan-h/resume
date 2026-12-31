@@ -211,11 +211,14 @@
   gap: var(--space-1);
   padding: var(--space-3) var(--space-4);
   border: var(--border-width) dashed var(--color-accent-amber);
-  background: repeating-linear-gradient(
-    135deg,
-    transparent 0 10px,
-    color-mix(in srgb, var(--color-accent-amber) 8%, transparent) 10px 20px
-  );
+  /* The solid colour under the stripes keeps wall glyphs from showing through the prompt text. */
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 10px,
+      color-mix(in srgb, var(--color-accent-amber) 8%, transparent) 10px 20px
+    ),
+    var(--color-surface);
   font-family: var(--font-mono);
   font-size: var(--font-size-small);
 }

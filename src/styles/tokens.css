@@ -14,10 +14,14 @@
   --color-accent-pink: #ff6b9d;
   --color-on-accent: #0b0d12;
 
-  /* Glyph wall: three brightness tiers, all kept close to the background */
-  --glyph-wall-color-dim: #1a2130;
-  --glyph-wall-color-mid: #232d41;
-  --glyph-wall-color-bright: #31405c;
+  /*
+   * Glyph wall: one ink colour, shown faintly at rest and brighter where the drifting light passes.
+   * Keep the peak at or below 0.24: above that, small muted or pink text placed straight on the wall
+   * drops under 4.5:1 contrast when the brightest glyphs pass behind it.
+   */
+  --glyph-wall-ink-color: #a3b8e6;
+  --glyph-wall-resting-opacity: 0.05;
+  --glyph-wall-peak-opacity: 0.2;
 
   /* Type */
   --font-display: 'Press Start 2P', 'Courier New', monospace;

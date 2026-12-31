@@ -1,13 +1,26 @@
+import { useState } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { profile } from '../content/profile'
 import { SITE_PAGES } from '../sitePages'
+import { DecorationErrorBoundary } from './DecorationErrorBoundary'
 import { GlyphWall } from './GlyphWall'
+import { DEFAULT_GLYPH_WALL_VARIANT, type GlyphWallVariant } from './glyphWallSettings'
+
+/** Lets /styleguide switch the wall's open review choices; the choice then follows you to every other page. */
+export type GlyphWallReviewContext = {
+  glyphWallVariant: GlyphWallVariant
+  setGlyphWallVariant: (glyphWallVariant: GlyphWallVariant) => void
+}
 
 /** Shared frame for every route: glyph wall behind, navigation on top, page content in <main>. */
 export function SiteLayout() {
+  const [glyphWallVariant, setGlyphWallVariant] = useState(DEFAULT_GLYPH_WALL_VARIANT)
+  const glyphWallReviewContext: GlyphWallReviewContext = { glyphWallVariant, setGlyphWallVariant }
   return (
     <>
-      <GlyphWall />
+      <DecorationErrorBoundary>
+        <GlyphWall variant={glyphWallVariant} />
+      </DecorationErrorBoundary>
       <div className="site-frame">
         <a className="skip-link" href="#main-content">
           Skip to content
@@ -29,7 +42,7 @@ export function SiteLayout() {
           </nav>
         </header>
         <main id="main-content" className="site-main" tabIndex={-1}>
-          <Outlet />
+          <Outlet context={glyphWallReviewContext} />
         </main>
         <footer className="site-footer">
           <span>{profile.fullName} · ePortfolio</span>

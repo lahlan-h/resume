@@ -69,6 +69,11 @@ a:hover {
   outline-offset: 3px;
 }
 
+/* Long file paths and token names must not push a page wider than a phone screen. */
+code {
+  overflow-wrap: anywhere;
+}
+
 img {
   display: block;
   max-width: 100%;
