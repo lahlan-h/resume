@@ -1,47 +1,83 @@
 import type { Resume } from './types'
 
-/* Any order is fine here: the page sorts each section most recent first. */
+/*
+ * How to edit the resume:
+ *   - Any order is fine: the page sorts each section most recent first.
+ *   - Dates are 'YYYY-MM' (for example '2026-01'). The page writes them as "Jan 2026 – Jul 2026".
+ *   - details and highlights are dot points: one piece of text between backticks (`like this`) per dot point,
+ *     followed by a comma. Inside the backticks you can type apostrophes and quotation marks freely.
+ *   - skills and technologies are short names between quotes, separated by commas.
+ *   - To add an item, copy a whole { ... } block, paste it after the comma that follows it, and change the text.
+ *   - Do not add a phone number or a Referees section: the assessment asks for neither.
+ */
 export const resume: Resume = {
   education: [
     {
-      qualification: 'Bachelor of Engineering (Honours), Software Engineering',
-      institution: 'University of Technology Sydney',
+      qualification: `Bachelor of Engineering (Honours)`,
+      institution: `University of Technology Sydney (UTS)`,
       startDate: '2023-02',
       endDate: '2026-12',
-      details: ['Sub-major: Information Security', 'Distinction average (WAM 80.26)'],
+      details: [
+        `Majoring in Software Engineering`,
+        `Sub-major in Information Security`,
+        `Distinction average (WAM 80.26)`,
+      ],
+    },
+    {
+      qualification: `NSW Higher School Certificate`,
+      institution: `St Paul’s Catholic College Manly`,
+      startDate: '2017-02',
+      endDate: '2022-09',
+      details: [
+        `First place in Software Design Development in years 11 and 12`,
+        `Received highest mark in Software Design Development Major Work (97%)`,
+      ],
     },
   ],
   skillGroups: [
-    { groupName: 'Languages', skills: ['Python'] },
-    { groupName: 'Frameworks and runtimes', skills: ['SvelteKit', 'NodeJS'] },
+    { groupName: 'Languages', skills: ['C', 'C++', 'C#', 'Java', 'JavaScript', 'HTML', 'CSS', 'Python'] },
+    { groupName: 'Systems', skills: ['Windows', 'MacOS', 'Linux (Red hat, Ubuntu, Kali, Raspbian)'] },
+    { groupName: 'Software', skills: ['Wireshark', 'PuTTY', 'GitHub', 'GitLab', 'VSCode'] },
+    { groupName: 'Hardware', skills: ['Microcontrollers', 'Microcomputers (Raspberry Pi)', 'Cisco Switches'] },
   ],
   experience: [
     {
-      roleTitle: 'Software Developer Intern',
-      organisation: 'CyberCX',
-      location: 'South Australia',
+      roleTitle: `Software Developer Intern`,
+      organisation: `CyberCX`,
+      location: `South Australia`,
       startDate: '2026-01',
       endDate: '2026-07',
       technologies: ['SvelteKit', 'NodeJS'],
-      highlights: [],
+      highlights: [
+        `Assisting in developing and implement cybersecurity solutions for enterprise clients`,
+        `Working with SvelteKit and NodeJS to deliver operational outcomes`,
+        `Collaborate with cybersecurity engineers and consultants to deliver client projects`,
+      ],
     },
     {
-      roleTitle: 'Competitor',
-      organisation: 'UTS Tech Festival programming competition',
+      roleTitle: `Programming Competition`,
+      organisation: `UTS Tech Festival 2024`,
       startDate: '2024-06',
       endDate: '2024-06',
       technologies: [],
-      highlights: [],
+      highlights: [
+        `Worked in a fast-paced team environment to solve programming problems`,
+        `Developed communication abilities, ensuring ideas are clearly conveyed`,
+      ],
     },
   ],
   projects: [
     {
-      projectName: 'API retrieval program for R8ERapp',
-      roleTitle: 'Co-developer',
+      projectName: `API retrieval program for R8ERapp`,
+      roleTitle: `Co-developer`,
       startDate: '2023-07',
       endDate: '2023-08',
       technologies: ['Python'],
-      highlights: [],
+      highlights: [
+        `Collaborated with stakeholders to outline program requirements`,
+        `Researched and tested various APIs to integrate into the program`,
+        `Developed and refined a Python script that sent and received requests from an API`,
+      ],
     },
   ],
 }
