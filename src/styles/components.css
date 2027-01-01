@@ -129,13 +129,6 @@
   color: var(--color-text-muted);
 }
 
-.site-footer__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 var(--space-5);
-}
-
 .site-footer__links {
   display: flex;
   flex-wrap: wrap;
@@ -441,7 +434,7 @@
     width: 100%;
   }
 
-  .site-footer__page-navigation .site-footer__links {
+  .site-footer__links {
     justify-content: space-between;
     gap: 0 var(--space-2);
     font-size: 0.8125rem;

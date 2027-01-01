@@ -1,5 +1,5 @@
-import { Placeholder } from '../../../components/Placeholder'
-import type { CoverLetter } from '../../../content/types'
+import { Placeholder } from '../../components/Placeholder'
+import type { CoverLetter } from '../../content/types'
 import { GutterRow } from './GutterRow'
 import styles from './LetterSheet.module.css'
 

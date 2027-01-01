@@ -1,14 +1,14 @@
 import { useId, type ReactNode } from 'react'
-import { Badge } from '../../../components/Badge'
-import { PixelButton } from '../../../components/PixelButton'
-import { PixelCard } from '../../../components/PixelCard'
-import { Placeholder } from '../../../components/Placeholder'
-import { RichText } from '../../../components/RichText'
-import { profile } from '../../../content/profile'
-import { resume } from '../../../content/resume'
-import type { RichTextString } from '../../../content/types'
-import { assetUrl } from '../../../lib/assetUrl'
-import { formatDateRange, type YearMonth } from '../../../lib/dates'
+import { Badge } from '../../components/Badge'
+import { PixelButton } from '../../components/PixelButton'
+import { PixelCard } from '../../components/PixelCard'
+import { Placeholder } from '../../components/Placeholder'
+import { RichText } from '../../components/RichText'
+import { profile } from '../../content/profile'
+import { resume } from '../../content/resume'
+import type { RichTextString } from '../../content/types'
+import { assetUrl } from '../../lib/assetUrl'
+import { formatDateRange, type YearMonth } from '../../lib/dates'
 import styles from './ResumeSheet.module.css'
 
 const HIGHLIGHTS_PLACEHOLDER_PROMPT = 'Dot points: what you did and the outcome.'
@@ -94,7 +94,7 @@ function ResumeItem({
   )
 }
 
-export default function ResumeSheetPage() {
+export function ResumePage() {
   const { downloadableResumeFile } = resume
   return (
     <PixelCard className={styles.sheet}>

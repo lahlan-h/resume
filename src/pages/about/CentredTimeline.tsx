@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react'
-import { ACCENT_TONE_BY_TIMELINE_ENTRY_TYPE } from '../../../components/accentTone'
-import { groupTimelineEntriesByYear } from '../../../components/Timeline'
-import type { TimelineEntry } from '../../../content/types'
+import { ACCENT_TONE_BY_TIMELINE_ENTRY_TYPE } from '../../components/accentTone'
+import { groupTimelineEntriesByYear } from '../../components/Timeline'
+import type { TimelineEntry } from '../../content/types'
 import { OpenEntryCard } from './OpenEntryCard'
 import styles from './CentredTimeline.module.css'
 

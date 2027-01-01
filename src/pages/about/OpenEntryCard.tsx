@@ -1,11 +1,11 @@
 import { useId } from 'react'
-import { Badge } from '../../../components/Badge'
-import { ContentBlocks } from '../../../components/ContentBlocks'
-import { PixelCard } from '../../../components/PixelCard'
-import { Placeholder } from '../../../components/Placeholder'
-import { RichText } from '../../../components/RichText'
-import type { TimelineEntry, TimelineEntryType } from '../../../content/types'
-import { formatYearMonth } from '../../../lib/dates'
+import { Badge } from '../../components/Badge'
+import { ContentBlocks } from '../../components/ContentBlocks'
+import { PixelCard } from '../../components/PixelCard'
+import { Placeholder } from '../../components/Placeholder'
+import { RichText } from '../../components/RichText'
+import type { TimelineEntry, TimelineEntryType } from '../../content/types'
+import { formatYearMonth } from '../../lib/dates'
 import styles from './OpenEntryCard.module.css'
 
 const ENTRY_TYPE_LABELS: Record<TimelineEntryType, string> = {

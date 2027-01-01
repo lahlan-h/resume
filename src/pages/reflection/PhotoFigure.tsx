@@ -1,6 +1,6 @@
-import { Placeholder } from '../../../components/Placeholder'
-import type { Photo } from '../../../content/types'
-import { assetUrl } from '../../../lib/assetUrl'
+import { Placeholder } from '../../components/Placeholder'
+import type { Photo } from '../../content/types'
+import { assetUrl } from '../../lib/assetUrl'
 import styles from './PhotoFigure.module.css'
 
 /** A full-column framed photo, or a marked stand-in of the same shape when the photo is null. */

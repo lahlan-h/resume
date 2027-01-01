@@ -1,10 +1,10 @@
-import { Badge } from '../../../components/Badge'
-import { PixelButton } from '../../../components/PixelButton'
-import { PixelCard } from '../../../components/PixelCard'
-import { Placeholder } from '../../../components/Placeholder'
-import { Prose } from '../../../components/RichText'
-import type { Photo, Profile } from '../../../content/types'
-import { assetUrl } from '../../../lib/assetUrl'
+import { Badge } from '../../components/Badge'
+import { PixelButton } from '../../components/PixelButton'
+import { PixelCard } from '../../components/PixelCard'
+import { Placeholder } from '../../components/Placeholder'
+import { Prose } from '../../components/RichText'
+import type { Photo, Profile } from '../../content/types'
+import { assetUrl } from '../../lib/assetUrl'
 import styles from './AboutCard.module.css'
 
 function CircularPhoto({ photo }: { photo: Photo | null }) {

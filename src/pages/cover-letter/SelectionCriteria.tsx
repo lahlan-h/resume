@@ -1,4 +1,4 @@
-import type { StarAnswer } from '../../../content/types'
+import type { StarAnswer } from '../../content/types'
 import { CRITERIA_LIST_ELEMENT_ID, CriterionAnswer, criterionElementId } from './CriterionAnswer'
 import { GutterRow } from './GutterRow'
 import { jumpToSection } from './jumpToSection'

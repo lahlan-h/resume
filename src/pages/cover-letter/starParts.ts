@@ -1,4 +1,4 @@
-import type { StarAnswer } from '../../../content/types'
+import type { StarAnswer } from '../../content/types'
 
 type StarPartKey = Exclude<keyof StarAnswer, 'selectionCriterion'>
 

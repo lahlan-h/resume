@@ -1,7 +1,7 @@
-import { PixelCard } from '../../../components/PixelCard'
-import { Prose } from '../../../components/RichText'
-import { coverLetter } from '../../../content/coverLetter'
-import { profile } from '../../../content/profile'
+import { PixelCard } from '../../components/PixelCard'
+import { Prose } from '../../components/RichText'
+import { coverLetter } from '../../content/coverLetter'
+import { profile } from '../../content/profile'
 import { GutterRow } from './GutterRow'
 import { JobDetails } from './JobDetails'
 import { Letterhead } from './Letterhead'
@@ -9,7 +9,7 @@ import styles from './LetterSheet.module.css'
 import { SelectionCriteria } from './SelectionCriteria'
 import { PLACEHOLDER_STAR_ANSWERS } from './starParts'
 
-export default function LetterSheetCoverLetter() {
+export function CoverLetterPage() {
   const { jobAdvertisement, openingParagraphs, starAnswers, closingParagraphs } = coverLetter
   return (
     <div className={styles.page}>

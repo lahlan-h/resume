@@ -1,8 +1,8 @@
-import { PixelCard } from '../../../components/PixelCard'
-import { Placeholder } from '../../../components/Placeholder'
-import { Prose, RichText } from '../../../components/RichText'
-import { reflection } from '../../../content/reflection'
-import type { Photo } from '../../../content/types'
+import { PixelCard } from '../../components/PixelCard'
+import { Placeholder } from '../../components/Placeholder'
+import { Prose, RichText } from '../../components/RichText'
+import { reflection } from '../../content/reflection'
+import type { Photo } from '../../content/types'
 import { JumpLink } from './JumpLink'
 import { PhotoFigure } from './PhotoFigure'
 import styles from './LongRead.module.css'
@@ -22,7 +22,7 @@ function photosInGapAfterAnswer(answerIndex: number): (Photo | null)[] {
   return photos.filter((_, photoIndex) => Math.floor(((photoIndex + 0.5) * gapCount) / photos.length) === answerIndex)
 }
 
-export default function LongReadReflection() {
+export function ReflectionPage() {
   const { sections, references } = reflection
   return (
     <PixelCard as="article" className={styles.sheet} aria-labelledby="reflection-title">

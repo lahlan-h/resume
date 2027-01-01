@@ -1,4 +1,4 @@
-import { profile } from '../../../content/profile'
+import { profile } from '../../content/profile'
 import styles from './LetterSheet.module.css'
 
 function PixelEnvelopeIcon() {

@@ -1,7 +1,7 @@
 /*
  * Printing: dark ink on white paper, content only.
  * Pages that need more than this (a page break rule for their own items) add it in their own stylesheet.
- * main.tsx imports this file last, so these rules win over the screen rules in components.css.
+ * main.tsx imports this file after components.css, so these rules win over the screen rules there.
  */
 @media print {
   :root {

@@ -15,11 +15,6 @@ export type GlyphWallReviewContext = {
 /** The title index.html ships with, used on routes that are not one of the four pages. */
 const DEFAULT_DOCUMENT_TITLE = document.title
 
-/** The assessed page a path belongs to: its real route, or one of its lab attempts. */
-function findSitePageForPath(pathname: string) {
-  return SITE_PAGES.find((sitePage) => pathname === sitePage.routePath || pathname.startsWith(`/lab/${sitePage.slug}/`))
-}
-
 function SitePageLinks({ listClassName, linkClassName }: { listClassName: string; linkClassName: string }) {
   return (
     <ul className={listClassName}>
@@ -55,7 +50,7 @@ export function SiteLayout() {
 
   // Separate from the effect above: the tab title must also be right on the first load and after Back or Forward.
   useEffect(() => {
-    const sitePage = findSitePageForPath(location.pathname)
+    const sitePage = SITE_PAGES.find((candidate) => candidate.routePath === location.pathname)
     document.title = sitePage ? `${sitePage.navigationLabel} | ${profile.fullName}` : DEFAULT_DOCUMENT_TITLE
   }, [location.pathname])
 
@@ -90,23 +85,7 @@ export function SiteLayout() {
           <nav className="site-footer__page-navigation" aria-label="Footer">
             <SitePageLinks listClassName="site-footer__links" linkClassName="site-footer__link" />
           </nav>
-          <div className="site-footer__meta">
-            <span>{profile.fullName} · ePortfolio</span>
-            <nav aria-label="Design review">
-              <ul className="site-footer__links">
-                <li>
-                  <NavLink className="site-footer__link" to="/styleguide">
-                    Styleguide
-                  </NavLink>
-                </li>
-                <li>
-                  <NavLink className="site-footer__link" to="/lab">
-                    Lab
-                  </NavLink>
-                </li>
-              </ul>
-            </nav>
-          </div>
+          <span>{profile.fullName} · ePortfolio</span>
         </footer>
       </div>
     </>
