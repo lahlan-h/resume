@@ -10,8 +10,14 @@ import type { Resume } from './types'
  *   - skills and technologies are short names between quotes, separated by commas.
  *   - To add an item, copy a whole { ... } block, paste it after the comma that follows it, and change the text.
  *   - Do not add a phone number or a Referees section: the assessment asks for neither.
+ *   - The download link offers the file at public/files/Lachlan-Head-Resume.pdf. To update it, save the new PDF
+ *     over that file, keeping the same name.
  */
 export const resume: Resume = {
+  downloadableResumeFile: {
+    filePathInsidePublicFolder: 'files/Lachlan-Head-Resume.pdf',
+    fileNameWhenDownloaded: 'Lachlan-Head-Resume.pdf',
+  },
   education: [
     {
       qualification: `Bachelor of Engineering (Honours)`,

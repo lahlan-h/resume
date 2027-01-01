@@ -1,0 +1,59 @@
+/*
+ * Printing: dark ink on white paper, content only.
+ * Pages that need more than this (a page break rule for their own items) add it in their own stylesheet.
+ * main.tsx imports this file last, so these rules win over the screen rules in components.css.
+ */
+@media print {
+  :root {
+    --color-background: #ffffff;
+    --color-surface: #ffffff;
+    --color-surface-raised: #ffffff;
+    --color-border: #000000;
+    --color-text: #000000;
+    --color-text-muted: #444444;
+    --color-accent-green: #000000;
+    --color-accent-amber: #000000;
+    --color-accent-cyan: #000000;
+    --color-accent-pink: #000000;
+    --color-on-accent: #ffffff;
+    --shadow-hard: none;
+    --shadow-hard-small: none;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    min-height: 0;
+  }
+
+  .glyph-wall,
+  .skip-link,
+  .site-header,
+  .site-footer {
+    display: none;
+  }
+
+  .site-frame {
+    display: block;
+    min-height: 0;
+  }
+
+  .site-main {
+    max-width: none;
+    padding: 0;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+
+  figure,
+  .placeholder {
+    break-inside: avoid;
+  }
+}

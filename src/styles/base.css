@@ -8,6 +8,8 @@ html {
   background: var(--color-background);
   color-scheme: dark;
   scroll-behavior: smooth;
+  /* Applies to in-page jumps and to keyboard focus alike, so pages need no scroll margins of their own. */
+  scroll-padding-top: var(--sticky-header-clearance);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -67,7 +67,16 @@ export type ProjectItem = {
   highlights: RichTextString[]
 }
 
+/** A file under public/ that a page offers as a download. */
+export type DownloadableFile = {
+  filePathInsidePublicFolder: string
+  /** The name the visitor's browser saves it under. */
+  fileNameWhenDownloaded: string
+}
+
 export type Resume = {
+  /** The resume as a document. null shows a placeholder where the download link goes. */
+  downloadableResumeFile: DownloadableFile | null
   education: EducationItem[]
   skillGroups: SkillGroup[]
   experience: ExperienceItem[]

@@ -93,6 +93,16 @@
   color: var(--color-on-accent);
 }
 
+/* Windows high contrast mode removes backgrounds; without this the current page would look like the others. */
+@media (forced-colors: active) {
+  .site-navigation__link.active {
+    forced-color-adjust: none;
+    background: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+}
+
 .site-main {
   flex: 1;
   width: 100%;
@@ -108,9 +118,10 @@
 .site-footer {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: var(--space-3);
-  padding: var(--space-4) var(--space-5);
+  gap: var(--space-1) var(--space-6);
+  padding: var(--space-3) var(--space-5);
   background: var(--color-surface);
   border-top: var(--border-chunky);
   font-family: var(--font-mono);
@@ -118,12 +129,26 @@
   color: var(--color-text-muted);
 }
 
+.site-footer__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-5);
+}
+
 .site-footer__links {
   display: flex;
-  gap: var(--space-4);
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+/* The padding makes each link a thumb-sized target without changing how the row looks. */
+.site-footer__link {
+  display: inline-block;
+  padding-block: var(--space-3);
 }
 
 /* ---------- Card ---------- */
@@ -149,10 +174,11 @@
   padding: var(--space-1) var(--space-2);
   border: var(--border-width) solid var(--tone-color, var(--color-border));
   font-family: var(--font-mono);
-  font-size: var(--font-size-tiny);
+  font-size: var(--font-size-small);
   font-weight: 500;
   line-height: 1.4;
-  letter-spacing: 0.06em;
+  /* Tighter than the other labels so the name and its three badges still share a line on a small laptop. */
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--tone-color, var(--color-text));
   white-space: nowrap;
@@ -379,11 +405,67 @@
   }
 
   .site-header {
+    --site-header-name-row-height: 32px;
     position: static;
-    padding: var(--space-3) var(--space-4);
+    padding: var(--space-2) var(--space-4) var(--space-1);
+    row-gap: var(--space-1);
+  }
+
+  .site-header__name {
+    line-height: var(--site-header-name-row-height);
+  }
+
+  /* All four page links share one row down to 360px wide; below that they wrap. */
+  .site-header__navigation {
+    width: 100%;
+  }
+
+  .site-navigation {
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .site-navigation__link {
+    padding: 11px var(--space-1);
+    border-width: 0;
+    font-size: 0.8125rem;
+    letter-spacing: 0;
+  }
+
+  .site-footer {
+    padding-inline: var(--space-4);
+  }
+
+  /* Same size and spread as the header's link row, so the four pages share one line here too. */
+  .site-footer__page-navigation {
+    width: 100%;
+  }
+
+  .site-footer__page-navigation .site-footer__links {
+    justify-content: space-between;
+    gap: 0 var(--space-2);
+    font-size: 0.8125rem;
   }
 
   .site-main {
     padding: var(--space-6) var(--space-4) var(--space-8);
+  }
+}
+
+
+/*
+ * On a phone held upright, the row of page links stays on screen while the name row above it scrolls away.
+ * The offset is the name row plus the header's top padding and row gap.
+ * Not below 360px wide, where the links need two rows, and not on short screens (a laptop zoomed to 400%):
+ * there the header stays in the page so it does not eat the little room there is.
+ */
+@media (min-width: 360px) and (max-width: 720px) and (min-height: 500px) {
+  :root {
+    --sticky-header-clearance: 64px;
+  }
+
+  .site-header {
+    position: sticky;
+    top: calc(-1 * (var(--space-2) + var(--site-header-name-row-height) + var(--space-1)));
   }
 }

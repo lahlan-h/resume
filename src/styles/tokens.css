@@ -8,6 +8,8 @@
   --color-text: #e9e4d0;
   --color-text-muted: #a9a793;
   --color-shadow: #000000;
+  /* A divider between items inside one section: present, but well below the cream section borders. */
+  --color-quiet-rule: color-mix(in srgb, var(--color-border) 24%, var(--color-surface));
   --color-accent-green: #6ee7a0;
   --color-accent-amber: #ffb84d;
   --color-accent-cyan: #5cc8ff;
@@ -64,7 +66,10 @@
 
   /* Layout */
   --content-width: 1120px;
-  --prose-width: 68ch;
+  /* ch is the width of a zero, wider than an average letter: 60ch holds about 75 to 80 characters a line. */
+  --prose-width: 60ch;
+  /* Space kept free at the top when the page scrolls to a jump target or a focused control, so the sticky header never covers it. */
+  --sticky-header-clearance: 96px;
   --breakpoint-mobile: 720px; /* reference only: media queries cannot read custom properties */
 
   /* Timeline */
@@ -75,5 +80,7 @@
 @media (max-width: 720px) {
   :root {
     --timeline-marker-size: 64px;
+    /* The header is part of the page here. Where its link row does stay on screen, components.css raises this. */
+    --sticky-header-clearance: var(--space-5);
   }
 }
