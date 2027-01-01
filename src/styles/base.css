@@ -35,6 +35,8 @@ h4 {
   font-weight: 400;
   line-height: var(--line-height-display);
   overflow-wrap: break-word;
+  /* The display font squeezes "fl" and "fi" into one cell as a ligature, which smudges words like "reflection". */
+  font-variant-ligatures: none;
 }
 
 h1 {

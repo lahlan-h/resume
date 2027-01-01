@@ -1,0 +1,90 @@
+.entryBody {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  padding: var(--space-5);
+  overflow-wrap: anywhere;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.iconTile {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: var(--color-surface-raised);
+  border: var(--border-width) solid var(--tone-color);
+  font-size: var(--font-size-body-large);
+  line-height: 1;
+  color: var(--tone-color);
+}
+
+.entryTitle {
+  min-width: 0;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+/* The heavier top and left edges make the pane read as sunk into the window. */
+.documentPane {
+  min-width: 0;
+  margin-top: var(--space-1);
+  background: var(--color-surface-raised);
+  border: var(--border-width) solid var(--color-text-muted);
+  box-shadow: inset var(--space-1) var(--space-1) 0 var(--color-shadow);
+}
+
+.documentPaneLabel {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-1) 0 0 var(--space-1);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border-bottom: var(--border-width) solid var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.documentPaneContent {
+  padding: var(--space-4);
+}
+
+.documentPaneContent h4 {
+  color: var(--tone-color);
+}
+
+.documentPaneContent h4:not(:first-child) {
+  margin-top: var(--space-3);
+}
+
+@container (max-width: 400px) {
+  .entryBody {
+    padding: var(--space-4) var(--space-3) var(--space-3);
+  }
+
+  .documentPaneContent {
+    padding: var(--space-3);
+  }
+}
+
+/* On a phone the pane takes the window's full width, so the write-up keeps a readable line length. */
+@media (max-width: 480px) {
+  .entryBody {
+    padding-bottom: 0;
+  }
+
+  .documentPane {
+    margin: var(--space-1) calc(-1 * var(--space-3)) 0;
+    border-width: var(--border-width) 0 0;
+  }
+}

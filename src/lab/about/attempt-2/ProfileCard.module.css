@@ -1,0 +1,95 @@
+.card {
+  --photo-size: 176px;
+  display: grid;
+  grid-template-columns: var(--photo-size) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+  padding: var(--space-6);
+}
+
+.photo {
+  width: var(--photo-size);
+  margin: 0;
+  text-align: center;
+}
+
+.photo img {
+  width: var(--photo-size);
+  height: var(--photo-size);
+  object-fit: cover;
+  border: var(--border-chunky);
+  border-radius: 50%;
+}
+
+.photo figcaption {
+  margin-top: var(--space-2);
+}
+
+.photoPlaceholder :global(.placeholder) {
+  align-content: center;
+  justify-items: center;
+  width: var(--photo-size);
+  height: var(--photo-size);
+  border-width: var(--border-width-chunky);
+  border-radius: 50%;
+  text-align: center;
+}
+
+.details {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.nameRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+/* Three quarters of the page-title size, so the badges fit on the same line as the name. */
+.name {
+  font-size: calc(var(--font-size-display-1) * 0.75);
+}
+
+.badges,
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badges :global(.badge) {
+  display: block;
+}
+
+.aboutHeading {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-display-3);
+  color: var(--color-text-muted);
+}
+
+.links {
+  gap: var(--space-4);
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 720px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .photo,
+  .photoPlaceholder {
+    justify-self: center;
+  }
+
+  .name {
+    font-size: var(--font-size-display-1);
+  }
+}

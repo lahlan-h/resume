@@ -1,0 +1,75 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.labelledCard {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--space-4) var(--space-5);
+}
+
+.labelledCardHeading {
+  padding-top: var(--space-1);
+  font-size: var(--font-size-display-3);
+}
+
+.positionTitle {
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-2);
+  line-height: var(--line-height-display);
+  overflow-wrap: break-word;
+}
+
+.organisation {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-body-large);
+}
+
+.authorName {
+  margin-top: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-2);
+  line-height: var(--line-height-display);
+}
+
+.criteriaSection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  margin: var(--space-6) 0;
+}
+
+.railAndCards {
+  display: grid;
+  grid-template-columns: 66px minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.criterionList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-7);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 960px) {
+  .railAndCards {
+    gap: var(--space-4);
+  }
+}
+
+@media (max-width: 720px) {
+  .labelledCard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Flex, not grid: a sticky grid item could only stick within its own row. */
+  .railAndCards {
+    display: flex;
+    flex-direction: column;
+  }
+}

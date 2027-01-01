@@ -1,0 +1,92 @@
+.card {
+  display: grid;
+  grid-template-columns: var(--rail-width) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  padding: 0;
+  scroll-margin-top: var(--space-9);
+}
+
+/*
+ * The path is the rail's own background, so it runs the full height of the card however long the answer is.
+ * The padding starts the first square cleanly below the marker, which a negative margin pulls back to the top.
+ */
+.rail {
+  grid-row: 1 / -1;
+  padding-top: var(--rail-width);
+  background-color: color-mix(in srgb, var(--tone-color, var(--color-border)) 14%, var(--color-surface));
+  background-image: linear-gradient(transparent 50%, var(--tone-color, var(--color-border)) 50%);
+  background-origin: content-box;
+  background-position: center top;
+  background-repeat: no-repeat round;
+  background-size: var(--path-pixel-size) calc(var(--path-pixel-size) * 2);
+}
+
+.railAtPathEnd {
+  background-image: none;
+}
+
+.marker {
+  position: sticky;
+  top: var(--space-9);
+  display: grid;
+  place-items: center;
+  height: var(--rail-width);
+  margin-top: calc(-1 * var(--rail-width));
+  background: var(--tone-color, var(--color-border));
+  color: var(--color-on-accent);
+}
+
+.heading {
+  text-wrap: balance;
+  /* The display font squashes fi and fl into one cell. */
+  font-variant-ligatures: none;
+}
+
+.headingBand {
+  display: flex;
+  align-items: center;
+  min-height: var(--rail-width);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface-raised);
+  border-bottom: var(--border-width-chunky) solid var(--tone-color, var(--color-border));
+}
+
+.body {
+  display: grid;
+  gap: var(--space-6);
+  align-content: start;
+  padding: var(--space-5);
+}
+
+@media (max-width: 720px) {
+  .card {
+    scroll-margin-top: var(--space-4);
+  }
+
+  /* On a phone the rail shrinks to the numeral tile, so the answer gets the card's full width. */
+  .rail {
+    grid-row: 1;
+    padding-top: 0;
+  }
+
+  .marker {
+    position: static;
+    height: 100%;
+    margin-top: 0;
+  }
+
+  .heading {
+    font-size: var(--font-size-display-3);
+    text-wrap: wrap;
+  }
+
+  .headingBand {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .body {
+    grid-column: 1 / -1;
+    gap: var(--space-5);
+    padding: var(--space-5) var(--space-4);
+  }
+}

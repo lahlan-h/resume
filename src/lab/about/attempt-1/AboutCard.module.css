@@ -1,0 +1,93 @@
+.card {
+  --photo-diameter: 192px;
+
+  display: grid;
+  grid-template-columns: var(--photo-diameter) minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.photoPlaceholder {
+  width: var(--photo-diameter);
+  height: var(--photo-diameter);
+}
+
+.photoPlaceholder :global(.placeholder) {
+  height: 100%;
+  align-content: center;
+  border-width: var(--border-width-chunky);
+  border-radius: 50%;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.photoFigure {
+  width: var(--photo-diameter);
+  margin: 0;
+}
+
+.photo {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: var(--border-chunky);
+  border-radius: 50%;
+}
+
+.photoCaption {
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.details {
+  display: grid;
+  gap: var(--space-5);
+  align-content: center;
+}
+
+.nameRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+}
+
+/* Capped so that the name and the row of badges share one line on a desktop. */
+.name {
+  font-size: min(var(--font-size-display-1), 1.75rem);
+}
+
+.inlineList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aboutText {
+  font-size: var(--font-size-body-large);
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 960px) {
+  .card {
+    --photo-diameter: 176px;
+  }
+}
+
+@media (max-width: 720px) {
+  .card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    padding: var(--space-4);
+  }
+
+  .aboutText {
+    font-size: var(--font-size-body);
+  }
+}

@@ -1,0 +1,85 @@
+/*
+ * The border is drawn with four offset shadows so the corner pixels stay empty.
+ * Shadows take no layout space, hence the matching margin.
+ */
+.frame {
+  width: fit-content;
+  max-width: calc(100% - 2 * var(--border-width-chunky));
+  margin: var(--border-width-chunky);
+  padding: var(--space-4);
+  background: var(--color-surface-raised);
+  box-shadow:
+    0 calc(-1 * var(--border-width-chunky)) 0 var(--color-border),
+    0 var(--border-width-chunky) 0 var(--color-border),
+    calc(-1 * var(--border-width-chunky)) 0 0 var(--color-border),
+    var(--border-width-chunky) 0 0 var(--color-border),
+    10px 10px 0 var(--color-shadow);
+}
+
+.mount {
+  position: relative;
+}
+
+.photo {
+  max-height: min(64vh, 640px);
+  margin: 0 auto;
+}
+
+.corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  fill: var(--tone-color);
+}
+
+.cornerTopLeft {
+  top: calc(-1 * var(--space-2));
+  left: calc(-1 * var(--space-2));
+}
+
+.cornerTopRight {
+  top: calc(-1 * var(--space-2));
+  right: calc(-1 * var(--space-2));
+  transform: scaleX(-1);
+}
+
+.cornerBottomLeft {
+  bottom: calc(-1 * var(--space-2));
+  left: calc(-1 * var(--space-2));
+  transform: scaleY(-1);
+}
+
+.cornerBottomRight {
+  right: calc(-1 * var(--space-2));
+  bottom: calc(-1 * var(--space-2));
+  transform: scale(-1);
+}
+
+/* Zero width with a full minimum: a long caption wraps to the photo instead of widening the frame. */
+.caption {
+  width: 0;
+  min-width: 100%;
+  margin-top: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  line-height: 1.6;
+  color: var(--color-text);
+  overflow-wrap: break-word;
+}
+
+.emptyPhoto {
+  display: grid;
+  width: 640px;
+  max-width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.emptyPhotoPortrait {
+  aspect-ratio: 4 / 5;
+}
+
+.emptyPhoto :global(.placeholder) {
+  place-content: center;
+  padding: var(--space-5);
+  text-align: center;
+}

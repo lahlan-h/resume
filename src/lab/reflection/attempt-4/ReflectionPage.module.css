@@ -1,0 +1,32 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  /* The display font's fl ligature runs the two letters of "reflection" together. */
+  font-variant-ligatures: none;
+}
+
+.pageHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-5);
+  margin-bottom: calc(-1 * var(--space-5));
+}
+
+.jumpButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media (max-width: 720px) {
+  .page {
+    gap: var(--space-7);
+  }
+
+  .pageHeader {
+    margin-bottom: calc(-1 * var(--space-4));
+  }
+}

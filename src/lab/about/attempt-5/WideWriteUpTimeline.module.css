@@ -1,0 +1,89 @@
+/* --line-centre is where the line runs across the timeline; entries use it to place their connectors and sockets. */
+.timeline {
+  --line-centre: 50%;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  padding-block: var(--space-8);
+}
+
+/* The line leaves the introduction card and runs behind every wide panel. */
+.timeline::before,
+.timeline::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--line-centre) - var(--timeline-line-width) / 2);
+  width: var(--timeline-line-width);
+}
+
+.timeline::before {
+  top: 0;
+  bottom: var(--space-8);
+  background: var(--color-border);
+}
+
+/* Past the latest entry the line breaks into blocks: there is more to come. */
+.timeline::after {
+  bottom: 0;
+  height: var(--space-8);
+  background: repeating-linear-gradient(transparent 0 8px, var(--color-border) 8px 16px);
+}
+
+.yearGroup {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-7);
+}
+
+.yearRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.yearMarker {
+  grid-column: 2;
+}
+
+.emptyYearLabel {
+  grid-column: 3;
+}
+
+.entryList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 720px) {
+  .timeline {
+    --line-centre: calc(var(--timeline-marker-size) / 2);
+    gap: var(--space-7);
+  }
+
+  .yearGroup {
+    gap: var(--space-6);
+  }
+
+  .yearRow {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .yearMarker {
+    grid-column: 1;
+  }
+
+  .emptyYearLabel {
+    grid-column: 2;
+  }
+
+  .entryList {
+    gap: var(--space-7);
+  }
+}

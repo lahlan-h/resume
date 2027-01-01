@@ -1,0 +1,66 @@
+.window {
+  container-type: inline-size;
+  position: relative;
+  min-width: 0;
+  background: var(--color-surface);
+  border: var(--border-width-chunky) solid var(--tone-color, var(--color-border));
+  box-shadow: var(--shadow-hard);
+}
+
+/* The fixed height lets the timeline line its connectors up with the middle of the bar. */
+.titleBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 40px;
+  padding: 0 var(--space-2) var(--border-width-chunky) var(--space-3);
+  background: var(--tone-color, var(--color-border));
+  color: var(--color-on-accent);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.titleBarIcon {
+  flex-shrink: 0;
+}
+
+.titleBarDither {
+  flex: 1;
+  height: 16px;
+  margin: 0 var(--space-1);
+  background: repeating-conic-gradient(
+      color-mix(in srgb, var(--color-on-accent) 35%, transparent) 0 25%,
+      transparent 0 50%
+    )
+    0 0 / 8px 8px;
+}
+
+.controls {
+  display: flex;
+  gap: var(--space-1);
+  margin-left: var(--space-1);
+}
+
+.controlSquare {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  background: var(--color-surface);
+  color: var(--tone-color, var(--color-border));
+}
+
+/* Half-width windows on tablets and full-width windows on phones are equally narrow, so the bar answers to the window. */
+@container (max-width: 400px) {
+  .titleBar {
+    font-size: var(--font-size-tiny);
+  }
+
+  .controlSquare:not(:last-child) {
+    display: none;
+  }
+}

@@ -1,0 +1,129 @@
+.entry {
+  scroll-margin-top: var(--space-9);
+  /* Clears the number label and the photo's shadow, which would otherwise cover the focus ring. */
+  outline-offset: var(--space-4);
+}
+
+.entryWithPhoto {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.entryWithPhotoOnRight {
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+}
+
+/* Stays in view beside an answer that is longer than the photo is tall. */
+.photoColumn {
+  position: sticky;
+  top: var(--space-9);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+}
+
+.entryWithPhotoOnRight .photoColumn {
+  order: 1;
+  justify-items: end;
+}
+
+.answerCard {
+  display: grid;
+  gap: var(--space-5);
+  padding: 0 var(--space-6) var(--space-6);
+}
+
+.answerHeader {
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+}
+
+/* A label stuck over the top edge of the card. */
+.answerNumber {
+  display: grid;
+  place-items: center;
+  width: var(--space-7);
+  height: var(--space-7);
+  margin-top: calc(-1 * var(--space-4));
+  background: var(--tone-color);
+  box-shadow: var(--shadow-hard-small);
+  color: var(--color-on-accent);
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-2);
+  line-height: 1;
+}
+
+.answerBody {
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+}
+
+.jumpButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: var(--border-width) solid var(--color-surface-raised);
+}
+
+@media (min-width: 961px) {
+  .answerCardFullWidth {
+    grid-template-columns: 19rem minmax(0, var(--prose-width));
+    gap: var(--space-7);
+  }
+
+  /* The question stays in view beside a long answer, as the photo does in a paired row. */
+  .answerCardFullWidth .answerHeader {
+    grid-template-rows: auto 1fr;
+    align-content: stretch;
+  }
+
+  .answerCardFullWidth .answerHeader h2 {
+    position: sticky;
+    top: var(--space-9);
+    align-self: start;
+  }
+
+  .answerCardFullWidth .answerBody {
+    padding-top: var(--space-6);
+  }
+}
+
+/* Keeps the three buttons on one line in narrow cards. */
+@media (max-width: 960px) {
+  .jumpButtons {
+    gap: var(--space-2);
+  }
+
+  .jumpButtons :global(.pixel-button) {
+    padding: var(--space-3);
+  }
+}
+
+@media (max-width: 720px) {
+  .entry {
+    outline-offset: var(--space-3);
+  }
+
+  .entryWithPhoto,
+  .entryWithPhotoOnRight {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photoColumn {
+    position: static;
+  }
+
+  .entryWithPhotoOnRight .photoColumn {
+    order: 0;
+    justify-items: start;
+  }
+
+  .answerCard {
+    padding: 0 var(--space-4) var(--space-5);
+  }
+}

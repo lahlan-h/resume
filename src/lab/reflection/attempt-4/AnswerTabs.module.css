@@ -1,0 +1,182 @@
+.tabList {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  align-items: end;
+  gap: var(--space-2);
+  padding: 0 var(--space-5);
+  scroll-margin-top: var(--space-9);
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 52px;
+  padding: var(--space-2);
+  border: var(--border-width-chunky) solid var(--color-text-muted);
+  border-bottom: 0;
+  background: var(--color-background);
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.tab:hover {
+  border-color: var(--color-accent-amber);
+  color: var(--color-accent-amber);
+}
+
+.tab:focus-visible {
+  position: relative;
+  z-index: 2;
+}
+
+/* The selected tab is taller and covers the sheet's top border, so the two read as one shape. */
+.tab[aria-selected='true'] {
+  position: relative;
+  z-index: 1;
+  min-height: 68px;
+  margin-bottom: calc(-1 * var(--border-width-chunky));
+  padding-bottom: calc(var(--space-2) + var(--border-width-chunky));
+  border-color: var(--color-accent-green);
+  background: var(--color-surface);
+  color: var(--color-accent-green);
+}
+
+.tabWord {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.tabNumber {
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-2);
+  line-height: 1;
+}
+
+.answerSheet {
+  display: grid;
+  gap: var(--space-7);
+  padding: var(--space-7);
+}
+
+.answerPanel {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: var(--space-7);
+  align-items: start;
+}
+
+.answerPanel[hidden] {
+  display: none;
+}
+
+.answerPosition {
+  position: sticky;
+  top: calc(var(--space-9) + var(--space-5));
+  line-height: 1;
+  display: flex;
+  align-items: end;
+  gap: var(--space-3);
+}
+
+.answerPositionNumber {
+  font-family: var(--font-display);
+  /* The pixel digits stop an eighth of an em above the line box; this lines their foot up with the label. */
+  margin-bottom: -0.125em;
+  font-size: 128px;
+  color: var(--color-accent-green);
+}
+
+.answer {
+  display: grid;
+  gap: var(--space-5);
+  max-width: var(--prose-width);
+}
+
+.pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  padding-top: var(--space-6);
+  border-top: var(--border-width) solid var(--color-surface-raised);
+}
+
+.nextButton {
+  grid-column: 2;
+}
+
+.pager :global(.pixel-button) {
+  width: 100%;
+  height: 100%;
+  padding: var(--space-4);
+  text-align: left;
+}
+
+.nextButton :global(.pixel-button) {
+  text-align: right;
+}
+
+.pagerButtonText {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  height: 100%;
+}
+
+.pagerQuestion {
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: 1.5;
+}
+
+@media (max-width: 1000px) {
+  .answerSheet {
+    gap: var(--space-6);
+    padding: var(--space-6);
+  }
+
+  .answerPanel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .answerPosition {
+    position: static;
+  }
+
+  .answerPositionNumber {
+    font-size: 64px;
+  }
+}
+
+@media (max-width: 840px) {
+  .tabWord {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .tabList {
+    gap: var(--space-1);
+    padding: 0;
+    scroll-margin-top: var(--space-4);
+  }
+
+  .answerSheet {
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .pager {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    padding-top: var(--space-5);
+  }
+
+  .nextButton {
+    grid-column: auto;
+  }
+}

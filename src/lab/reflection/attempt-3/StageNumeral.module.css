@@ -1,0 +1,40 @@
+.numeralWithProgress {
+  --progress-square-size: 12px;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-1);
+}
+
+.numeral {
+  /* The display font leaves one blank pixel column on the right of every digit. */
+  padding-left: 0.125em;
+  font-family: var(--font-display);
+  font-size: 5rem;
+  line-height: 1;
+}
+
+.progress {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.reachedSquare,
+.upcomingSquare {
+  width: var(--progress-square-size);
+  height: var(--progress-square-size);
+  border: 2px solid var(--color-on-accent);
+}
+
+.reachedSquare {
+  background: var(--color-on-accent);
+}
+
+@media (max-width: 720px) {
+  .numeralWithProgress {
+    --progress-square-size: 8px;
+  }
+
+  .numeral {
+    font-size: 2.5rem;
+  }
+}

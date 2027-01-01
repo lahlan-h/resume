@@ -1,0 +1,200 @@
+.timeline {
+  --cable-thickness: 12px;
+  --cable-centre-from-left: 50%;
+  --gutter-beside-cable: var(--space-7);
+  --junction-size: 20px;
+  /* Window border plus half of the 40px title bar. */
+  --connector-centre-from-window-top: 22px;
+  position: relative;
+  display: grid;
+  gap: var(--space-7);
+  padding: var(--space-7) 0;
+}
+
+/* The cable: two rails with a dashed core, plugged into the profile window above. */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--cable-centre-from-left) - var(--cable-thickness) / 2);
+  width: var(--cable-thickness);
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--color-accent-amber) 0 8px,
+    var(--color-background) 8px 16px
+  );
+  border: solid var(--color-border);
+  border-width: 0 var(--border-width-chunky);
+}
+
+/* Square plug at each end: into the profile window at the top, a terminator at the bottom. */
+.timeline::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--cable-centre-from-left) - 18px);
+  width: 36px;
+  border: solid var(--color-border);
+  border-width: 12px 0;
+}
+
+.yearSection {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-6);
+}
+
+.yearMarker {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--timeline-marker-size);
+  height: var(--timeline-marker-size);
+  margin: 0 auto;
+  background: var(--color-surface);
+  border: var(--border-width-chunky) solid var(--color-border);
+  border-radius: 50%;
+  box-shadow: var(--shadow-hard);
+  font-size: var(--font-size-display-3);
+  color: var(--color-accent-amber);
+}
+
+.yearMarkerWithoutEntries {
+  border-color: var(--color-text-muted);
+  color: var(--color-text-muted);
+}
+
+.entryList {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-6) calc(2 * var(--gutter-beside-cable));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each window spans two rows and starts one row after the previous one, so neighbours on opposite sides interleave. */
+.entry {
+  position: relative;
+  grid-row: var(--first-grid-row) / span 2;
+  min-width: 0;
+}
+
+.entryOnLeft {
+  grid-column: 1;
+}
+
+.entryOnRight {
+  grid-column: 2;
+}
+
+/* One arm of the bus, from the cable to the window's title bar. It sits above the window's hard shadow. */
+.connector {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--connector-centre-from-window-top) - var(--cable-thickness) / 2);
+  width: var(--gutter-beside-cable);
+  height: var(--cable-thickness);
+  background: var(--tone-color);
+  border: solid var(--color-border);
+  border-width: var(--border-width-chunky) 0;
+}
+
+.entryOnLeft .connector {
+  left: 100%;
+}
+
+.entryOnRight .connector {
+  right: 100%;
+}
+
+/* Junction block on the cable. */
+.connector::before {
+  content: '';
+  position: absolute;
+  top: calc(50% - var(--junction-size) / 2);
+  width: var(--junction-size);
+  height: var(--junction-size);
+  background: var(--tone-color);
+  border: var(--border-width-chunky) solid var(--color-border);
+}
+
+.entryOnLeft .connector::before {
+  right: calc(var(--junction-size) / -2);
+}
+
+.entryOnRight .connector::before {
+  left: calc(var(--junction-size) / -2);
+}
+
+/* Plug against the window's edge. */
+.connector::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - 14px);
+  width: 8px;
+  height: 28px;
+  background: var(--color-border);
+}
+
+.entryOnLeft .connector::after {
+  left: 0;
+}
+
+.entryOnRight .connector::after {
+  right: 0;
+}
+
+@media (max-width: 960px) {
+  .timeline {
+    --gutter-beside-cable: var(--space-6);
+  }
+}
+
+@media (max-width: 720px) {
+  .timeline {
+    --cable-centre-from-left: calc(var(--timeline-marker-size) / 2);
+    --gutter-beside-cable: var(--space-5);
+    gap: var(--space-6);
+    padding: var(--space-6) 0 var(--space-7);
+  }
+
+  .yearSection {
+    gap: var(--space-5);
+  }
+
+  .yearMarker {
+    margin: 0;
+    font-size: var(--font-size-display-4);
+  }
+
+  .entryList {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    margin-left: calc(var(--cable-centre-from-left) + var(--gutter-beside-cable));
+  }
+
+  .entryOnLeft,
+  .entryOnRight {
+    grid-row: auto;
+    grid-column: 1;
+  }
+
+  .entryOnLeft .connector {
+    right: 100%;
+    left: auto;
+  }
+
+  .entryOnLeft .connector::before {
+    right: auto;
+    left: calc(var(--junction-size) / -2);
+  }
+
+  .entryOnLeft .connector::after {
+    right: 0;
+    left: auto;
+  }
+}

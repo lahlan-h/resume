@@ -1,0 +1,171 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+}
+
+.pageHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.cameraIcon {
+  flex-shrink: 0;
+  width: 64px;
+  height: 48px;
+}
+
+.cameraBody {
+  fill: var(--color-border);
+}
+
+.cameraLensRing {
+  fill: var(--color-on-accent);
+}
+
+.cameraLens {
+  fill: var(--color-accent-green);
+}
+
+.cameraLensGlint {
+  fill: var(--color-border);
+}
+
+.questionNavigation {
+  scroll-margin-top: var(--space-9);
+}
+
+.questionList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.questionButton {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: var(--border-width) solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-hard-small);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+}
+
+.questionButton:hover {
+  border-color: var(--color-accent-amber);
+  color: var(--color-accent-amber);
+}
+
+.questionButton:active {
+  box-shadow: none;
+  transform: translate(3px, 3px);
+}
+
+.questionNumber {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--space-7);
+  background: var(--tone-color, var(--color-border));
+  color: var(--color-on-accent);
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-3);
+}
+
+.questionHeading {
+  align-self: center;
+  padding: var(--space-3) var(--space-4);
+}
+
+.gallery {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.galleryList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+  align-items: flex-start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.references {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-6);
+  scroll-margin-top: var(--space-9);
+}
+
+.referenceList {
+  display: grid;
+  gap: var(--space-4);
+  max-width: var(--prose-width);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.referenceList li {
+  padding-left: var(--space-6);
+  text-indent: calc(-1 * var(--space-6));
+}
+
+/* Same columns as a full-width answer, so everything after the photo rows lines up. */
+@media (min-width: 961px) {
+  .gallery {
+    grid-template-columns: 19rem minmax(0, var(--prose-width));
+    gap: var(--space-7);
+    padding: 0 calc(var(--space-6) + var(--border-width-chunky));
+  }
+
+  .references {
+    grid-template-columns: 19rem minmax(0, var(--prose-width));
+    gap: var(--space-7);
+  }
+}
+
+@media (max-width: 960px) {
+  .questionList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .titleRow {
+    gap: var(--space-4);
+  }
+
+  .cameraIcon {
+    width: 48px;
+    height: 36px;
+  }
+
+  .questionList {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .references {
+    padding: var(--space-5) var(--space-4);
+  }
+}

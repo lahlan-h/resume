@@ -1,0 +1,129 @@
+.profileBody {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.photoPane {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  padding: var(--space-6);
+  background: repeating-conic-gradient(var(--color-surface) 0 25%, var(--color-surface-raised) 0 50%) 0 0 / 16px 16px;
+  border-right: var(--border-width-chunky) solid var(--color-border);
+}
+
+.photoCircle {
+  width: 224px;
+  height: 224px;
+  border: var(--border-width-chunky) solid var(--color-border);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.photoCircleEmpty {
+  display: grid;
+  place-items: center;
+  background: var(--color-surface);
+  border-color: var(--color-accent-amber);
+  border-style: dashed;
+  text-align: center;
+}
+
+/* The circle is already the placeholder's dashed frame, so the shared box drops its own. */
+.photoCircleEmpty :global(.placeholder) {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.photoFigure {
+  display: grid;
+  gap: var(--space-3);
+  width: 224px;
+  margin: 0;
+}
+
+.photoCaption {
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.details {
+  display: grid;
+  align-content: center;
+  gap: var(--space-5);
+  min-width: 0;
+  padding: var(--space-6);
+  overflow-wrap: anywhere;
+}
+
+.nameRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-5);
+}
+
+.badgeList,
+.linkList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badgeList {
+  flex: 1 1 200px;
+}
+
+.linkList {
+  gap: var(--space-4);
+}
+
+.aboutMe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.aboutMeHeading {
+  font-size: var(--font-size-display-3);
+  color: var(--color-accent-amber);
+}
+
+@media (max-width: 960px) {
+  .photoPane,
+  .details {
+    padding: var(--space-5);
+  }
+
+  .photoCircle {
+    width: 192px;
+    height: 192px;
+  }
+
+  .photoFigure {
+    width: 192px;
+  }
+}
+
+@media (max-width: 720px) {
+  .profileBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photoPane {
+    border-right: 0;
+    border-bottom: var(--border-width-chunky) solid var(--color-border);
+  }
+
+  .details {
+    padding: var(--space-5) var(--space-4);
+  }
+}

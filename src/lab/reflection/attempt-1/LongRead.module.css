@@ -1,0 +1,183 @@
+/* One reading column. Question numbers hang in the sheet's left margin so every heading and line shares one edge. */
+.sheet {
+  --sheet-padding-inline: var(--space-9);
+  /* About 70 characters of body text a line; --prose-width stays the upper limit. */
+  --reading-column-width: min(40rem, var(--prose-width));
+  font-size: var(--font-size-body-large);
+}
+
+.sheet:global(.pixel-card) {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: var(--space-8) var(--sheet-padding-inline);
+}
+
+.articleHeader,
+.articleSection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: var(--reading-column-width);
+  max-width: 100%;
+}
+
+/* The display font's fl ligature fuses the letters into one block in "reflection" and "influence". */
+.sheet h1,
+.sheet h2 {
+  font-variant-ligatures: none;
+}
+
+.articleHeader {
+  gap: var(--space-6);
+}
+
+.articleHeader h1 {
+  padding-bottom: var(--space-6);
+  border-bottom: var(--border-chunky);
+}
+
+.contents {
+  display: grid;
+  gap: var(--space-4);
+  scroll-margin-top: var(--space-9);
+}
+
+.contentsList {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contentsItem,
+.numberedHeading {
+  position: relative;
+}
+
+.contentsItem {
+  font-size: var(--font-size-body);
+  line-height: 1.5;
+}
+
+.questionNumber {
+  position: absolute;
+  right: 100%;
+  margin-right: var(--space-5);
+  font-family: var(--font-display);
+  color: var(--color-accent-green);
+}
+
+.contentsItem .questionNumber {
+  font-size: var(--font-size-display-3);
+  line-height: 24px;
+}
+
+.numberedHeading .questionNumber {
+  font-size: var(--font-size-display-2);
+  line-height: var(--line-height-display);
+}
+
+.articleSection {
+  gap: var(--space-6);
+  margin-top: var(--space-7);
+}
+
+/* A row of square pixels opens every section. */
+.articleSection::before {
+  content: '';
+  height: var(--border-width-chunky);
+  margin-bottom: var(--space-4);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-text-muted) 0 var(--border-width-chunky),
+    transparent var(--border-width-chunky) calc(var(--border-width-chunky) * 3)
+  );
+}
+
+.articleSection h2 {
+  scroll-margin-top: var(--space-9);
+  text-wrap: balance;
+}
+
+.articleSection :global(.prose) {
+  gap: var(--space-5);
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.jumpRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+}
+
+/* APA 7 hanging indent */
+.referenceList {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-body);
+}
+
+.referenceList li {
+  padding-left: var(--space-6);
+  text-indent: calc(var(--space-6) * -1);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 900px) {
+  .sheet {
+    --sheet-padding-inline: var(--space-8);
+  }
+}
+
+@media (max-width: 720px) {
+  .sheet {
+    --sheet-padding-inline: var(--space-4);
+    font-size: var(--font-size-body);
+  }
+
+  .sheet:global(.pixel-card) {
+    padding-block: var(--space-6);
+  }
+
+  .articleHeader {
+    gap: var(--space-5);
+  }
+
+  .articleHeader h1 {
+    padding-bottom: var(--space-5);
+  }
+
+  .contents,
+  .articleSection h2 {
+    scroll-margin-top: var(--space-5);
+  }
+
+  /* No margin to hang numbers in: they move inside the column. */
+  .questionNumber {
+    position: static;
+    margin-right: 0;
+  }
+
+  .contentsItem {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .numberedHeading {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .articleSection {
+    gap: var(--space-5);
+  }
+}

@@ -1,0 +1,283 @@
+/* ---------- Sheet layout ---------- */
+.sheet {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.column {
+  display: grid;
+  gap: var(--space-5);
+  align-content: start;
+  min-width: 0;
+}
+
+/* ---------- Identity panel ---------- */
+.identityPanel {
+  --corner-block: linear-gradient(var(--color-accent-amber), var(--color-accent-amber)) no-repeat;
+  --corner-size: var(--space-3) var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+/* The extra global class outranks the shared card's own padding and background in any stylesheet order. */
+.identityPanel:global(.pixel-card) {
+  padding: var(--space-6);
+  background:
+    var(--corner-block) top left / var(--corner-size),
+    var(--corner-block) top right / var(--corner-size),
+    var(--corner-block) bottom left / var(--corner-size),
+    var(--corner-block) bottom right / var(--corner-size),
+    var(--color-surface);
+}
+
+.identity {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.identityBadges,
+.identityLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.identityLinks {
+  gap: var(--space-3);
+}
+
+/* ---------- Panels ---------- */
+.panel:global(.pixel-card) {
+  min-width: 0;
+  padding: 0;
+}
+
+.titleBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--tone-color);
+  color: var(--color-on-accent);
+}
+
+.icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.panelHeading {
+  min-width: 0;
+}
+
+.panelBody {
+  padding: var(--space-5);
+}
+
+/* ---------- Log entries ---------- */
+.log {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Pixel divider: a row of square dots between entries. */
+.logEntry + .logEntry::before {
+  content: '';
+  display: block;
+  height: 4px;
+  margin-bottom: var(--space-5);
+  background: repeating-linear-gradient(90deg, var(--tone-color) 0 4px, transparent 4px 12px);
+}
+
+.logEntryContent {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.logEntryDetails {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  min-width: 0;
+}
+
+.logEntryHeader {
+  align-content: start;
+  display: grid;
+  justify-items: start;
+  gap: var(--space-2);
+}
+
+.dateTag {
+  margin-bottom: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-left: var(--space-2) solid var(--tone-color);
+  background: var(--color-surface-raised);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.logEntryTitle {
+  min-width: 0;
+  max-width: 100%;
+  line-height: 1.7;
+}
+
+.logEntrySubtitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-3);
+  line-height: 1.5;
+}
+
+.subtitleName {
+  font-size: var(--font-size-body-large);
+  font-weight: 600;
+  color: var(--tone-color);
+}
+
+.location {
+  color: var(--color-text-muted);
+}
+
+.dotPoints {
+  display: grid;
+  gap: var(--space-2);
+  max-width: var(--prose-width);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dotPoint {
+  position: relative;
+  padding-left: var(--space-5);
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+
+.dotPoint::before {
+  content: '';
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: var(--tone-color);
+}
+
+.technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.technologyChip {
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width) solid var(--color-text-muted);
+  background: var(--color-surface-raised);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  line-height: 1.3;
+}
+
+/* ---------- Skills inventory ---------- */
+.inventory {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 272px), 1fr));
+  gap: var(--space-5);
+}
+
+/* The tray takes the spare height, so trays sharing a row end level. */
+.inventoryGroup {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.inventoryGroupName {
+  font-size: var(--font-size-display-4);
+  line-height: 1.6;
+}
+
+.inventoryTray {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  align-content: start;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-2);
+  border: var(--border-width) solid var(--color-surface-raised);
+  background: var(--color-background);
+  list-style: none;
+}
+
+.inventorySlot {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 52px;
+  padding: var(--space-2) var(--space-1);
+  border: var(--border-width) solid var(--tone-color);
+  background: var(--color-surface-raised);
+  /* Hard inner edge, like a raised inventory button. */
+  box-shadow: inset -3px -3px 0 var(--color-shadow);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+/* Below this width "Technical skills" no longer fits on one line of the left column's title bar. */
+@media (min-width: 1100px) {
+  .sheet {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .identityPanel,
+  .fullWidthRow {
+    grid-column: 1 / -1;
+  }
+
+  /* With the full width to fill, each entry splits along the same two columns as the panels above. */
+  .fullWidthRow .logEntryContent {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-8);
+  }
+}
+
+@media (max-width: 720px) {
+  .identityPanel:global(.pixel-card) {
+    padding: var(--space-5);
+  }
+
+  .panelBody {
+    padding: var(--space-4);
+  }
+}
+
+/* Keeps "Technical skills" on one line of the title bar on the narrowest phones. */
+@media (max-width: 389px) {
+  .panelHeading {
+    font-size: var(--font-size-display-3);
+  }
+}

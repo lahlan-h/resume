@@ -1,0 +1,20 @@
+.photo {
+  min-width: 0;
+}
+
+/* Keeps a portrait photo from taking over the screen where it has the full width of the card. */
+.photo img {
+  max-height: 480px;
+}
+
+.photoPlaceholder {
+  width: 100%;
+  max-width: 420px;
+}
+
+.photoPlaceholder :global(.placeholder) {
+  aspect-ratio: 4 / 3;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}

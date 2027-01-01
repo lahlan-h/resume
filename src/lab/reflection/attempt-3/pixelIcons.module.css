@@ -1,0 +1,22 @@
+.arrowIcon {
+  width: 14px;
+  height: 14px;
+  margin-right: var(--space-2);
+  vertical-align: -2px;
+}
+
+.arrowIconUp {
+  transform: rotate(180deg);
+}
+
+.railIcon {
+  width: 60px;
+  height: 60px;
+}
+
+@media (max-width: 720px) {
+  .railIcon {
+    width: 36px;
+    height: 36px;
+  }
+}

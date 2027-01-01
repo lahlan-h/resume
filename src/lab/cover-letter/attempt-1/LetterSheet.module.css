@@ -1,0 +1,287 @@
+.page {
+  --letter-gutter-width: 112px;
+  --letter-gutter-gap: var(--space-5);
+  --letter-sheet-padding: var(--space-8);
+  --letter-quiet-rule-color: color-mix(in srgb, var(--color-border) 24%, var(--color-surface));
+  /* The text column is exactly as wide as shared prose, so paragraphs and placeholders end on one edge. */
+  max-width: calc(
+    var(--letter-gutter-width) + var(--letter-gutter-gap) + var(--prose-width) + 2 * var(--letter-sheet-padding) + 2 *
+      var(--border-width-chunky)
+  );
+  margin: 0 auto;
+}
+
+.page .sheet {
+  padding: 0;
+}
+
+/* ---------- Letterhead ---------- */
+.letterhead {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: var(--space-7) var(--letter-sheet-padding) calc(var(--space-7) + var(--space-3));
+  background: var(--color-surface-raised);
+}
+
+/* Pixel rule: a solid bar that breaks into squares along its lower edge. */
+.letterhead::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--space-3);
+  background:
+    linear-gradient(var(--color-accent-green) 0 0) top / 100% var(--space-1) no-repeat,
+    repeating-linear-gradient(90deg, var(--color-accent-green) 0 var(--space-1), transparent var(--space-1) var(--space-2)) 0
+      var(--space-1) / 100% var(--space-1) no-repeat,
+    repeating-linear-gradient(90deg, var(--color-accent-green) 0 var(--space-1), transparent var(--space-1) var(--space-4)) 0
+      var(--space-2) / 100% var(--space-1) no-repeat,
+    var(--color-surface);
+}
+
+.letterheadText {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.letterheadName {
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-1);
+  line-height: var(--line-height-display);
+}
+
+.pageTitle {
+  font-size: var(--font-size-display-2);
+  color: var(--color-accent-green);
+}
+
+.envelopeIcon {
+  flex-shrink: 0;
+  width: 80px;
+  height: 60px;
+  color: var(--color-accent-green);
+}
+
+/* ---------- Gutter and text column ---------- */
+.letterBody {
+  display: grid;
+  gap: var(--space-7);
+  padding: var(--space-7) var(--letter-sheet-padding) var(--space-8);
+}
+
+.gutterRow {
+  display: grid;
+  grid-template-columns: var(--letter-gutter-width) minmax(0, 1fr);
+  column-gap: var(--letter-gutter-gap);
+  align-items: baseline;
+}
+
+.textColumn {
+  grid-column: 2;
+  min-width: 0;
+}
+
+/* ---------- Job details ---------- */
+.jobDetails {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.jobDetail,
+.positionTitle {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.positionTitle {
+  font-size: var(--font-size-body-large);
+  font-weight: 600;
+}
+
+/* ---------- Selection criteria ---------- */
+.criteria {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.criteriaTitle {
+  font-size: var(--font-size-display-2);
+  scroll-margin-top: var(--space-9);
+}
+
+.criteriaList {
+  display: grid;
+  gap: var(--space-1);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.criteriaListItem {
+  display: grid;
+  grid-template-columns: var(--space-5) minmax(0, 1fr);
+  column-gap: var(--space-2);
+  align-items: baseline;
+}
+
+.criteriaListNumber {
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-4);
+  color: var(--color-accent-green);
+}
+
+.jumpButton {
+  padding: var(--space-1) 0;
+  border: 0;
+  background: none;
+  color: var(--color-accent-cyan);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-body);
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.jumpButton:hover {
+  color: var(--color-accent-amber);
+}
+
+.criteriaListButton {
+  justify-self: start;
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+}
+
+/* The full criterion is the heading of its answer, so the list shows only enough to recognise it. */
+.criteriaListText {
+  display: -webkit-box;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.criterion {
+  display: grid;
+  gap: var(--space-6);
+  padding-top: var(--space-7);
+  border-top: var(--border-width) solid var(--letter-quiet-rule-color);
+  scroll-margin-top: var(--space-9);
+}
+
+.criterion:focus-visible {
+  outline-offset: var(--space-3);
+}
+
+.criterionNumber {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: var(--border-width) solid var(--color-accent-green);
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-3);
+  line-height: 1;
+  color: var(--color-accent-green);
+}
+
+/* Criteria run to thirty words, which the pixel font makes hard to read, so they use the body font. */
+.criterionHeading {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.starLabel {
+  line-height: inherit;
+}
+
+.criterionMoves {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Closing ---------- */
+.closing {
+  padding-top: var(--space-7);
+  border-top: var(--border-width) solid var(--letter-quiet-rule-color);
+}
+
+.closingName {
+  margin-top: var(--space-6);
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-3);
+  line-height: var(--line-height-display);
+}
+
+@media (max-width: 720px) {
+  .page {
+    --letter-sheet-padding: var(--space-5);
+  }
+
+  .letterhead {
+    padding-top: var(--space-6);
+    padding-bottom: calc(var(--space-6) + var(--space-3));
+    gap: var(--space-4);
+  }
+
+  .envelopeIcon {
+    width: 48px;
+    height: 36px;
+  }
+
+  .gutterRow {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-2);
+  }
+
+  .textColumn {
+    grid-column: 1;
+  }
+
+  .jobDetails {
+    gap: var(--space-4);
+  }
+
+  .jobDetails .gutterRow {
+    row-gap: 0;
+  }
+
+  .criterionHeading {
+    font-size: var(--font-size-body-large);
+  }
+
+  .letterBody {
+    gap: var(--space-6);
+    padding-top: var(--space-6);
+    padding-bottom: var(--space-7);
+  }
+
+  .criteria {
+    gap: var(--space-6);
+  }
+
+  .criterion,
+  .closing {
+    padding-top: var(--space-6);
+  }
+}
+
+@media (max-width: 400px) {
+  .page {
+    --letter-sheet-padding: var(--space-4);
+  }
+}

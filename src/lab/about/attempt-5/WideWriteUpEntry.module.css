@@ -1,0 +1,223 @@
+.entry {
+  --gap-between-header-and-line: var(--space-7);
+  --panel-inline-padding: var(--space-6);
+  --socket-width: 28px;
+  --socket-height: 12px;
+  --line-node-size: 20px;
+  --connector-top: 40px;
+  /* Matches the offset inside --shadow-hard. */
+  --shadow-offset: 6px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.headerRow,
+.writeUpRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* The header has no bottom border and covers the panel's top border, so the two open into each other. */
+.headerRow {
+  z-index: 1;
+  margin-bottom: calc(-1 * var(--border-width-chunky));
+}
+
+.header,
+.writeUpPanel {
+  background: var(--color-surface);
+  border: var(--border-width-chunky) solid var(--tone-color);
+}
+
+.header {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-content: start;
+  width: calc(var(--line-centre) - var(--gap-between-header-and-line));
+  padding: var(--space-5) var(--panel-inline-padding);
+  border-bottom: 0;
+}
+
+/* Carries the panel's top edge across the open join as a fold line, separating blurb from write-up. */
+.header::before {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: var(--border-width-chunky);
+  background: repeating-linear-gradient(90deg, transparent 0 8px, var(--tone-color) 8px 16px);
+}
+
+/* The header's hard shadow, drawn on its side only: a box-shadow would also fall across the open join below. */
+.header::after {
+  content: '';
+  position: absolute;
+  top: calc(var(--shadow-offset) - var(--border-width-chunky));
+  bottom: var(--border-width-chunky);
+  left: calc(100% + var(--border-width-chunky));
+  width: var(--shadow-offset);
+  background: var(--color-shadow);
+}
+
+/* Wide enough for one full reading column at the write-up's own text size. */
+.writeUpPanel {
+  width: 100%;
+  max-width: calc(var(--prose-width) + 2 * var(--panel-inline-padding) + 2 * var(--border-width-chunky));
+  padding: var(--space-5) var(--panel-inline-padding) var(--space-6);
+  box-shadow: var(--shadow-hard);
+  font-size: var(--font-size-body-large);
+}
+
+.headerOnRight .header,
+.headerOnRight .writeUpPanel {
+  justify-self: end;
+}
+
+/* Where header and panel share a right edge, the side shadow runs on until the panel's own begins. */
+.headerOnRight .header::after {
+  bottom: calc(var(--border-width-chunky) - var(--shadow-offset));
+}
+
+/* Connector: a node on the line with an arm reaching the header. */
+.headerRow::before,
+.headerRow::after {
+  content: '';
+  position: absolute;
+  background: var(--tone-color);
+}
+
+.headerRow::before {
+  z-index: 1;
+  top: var(--connector-top);
+  left: calc(var(--line-centre) - var(--gap-between-header-and-line));
+  width: var(--gap-between-header-and-line);
+  height: var(--timeline-line-width);
+}
+
+.headerOnRight .headerRow::before {
+  left: var(--line-centre);
+}
+
+.headerRow::after {
+  z-index: 1;
+  top: calc(var(--connector-top) + var(--timeline-line-width) / 2 - var(--line-node-size) / 2);
+  left: calc(var(--line-centre) - var(--line-node-size) / 2);
+  width: var(--line-node-size);
+  height: var(--line-node-size);
+  border: var(--border-width-chunky) solid var(--color-border);
+}
+
+/* Sockets: where the line plugs into the panel's top edge and comes back out of its bottom edge. */
+.writeUpRow::before,
+.writeUpRow::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--line-centre) - var(--socket-width) / 2);
+  width: var(--socket-width);
+  height: var(--socket-height);
+  background: var(--tone-color);
+}
+
+.writeUpRow::before {
+  top: calc((var(--border-width-chunky) - var(--socket-height)) / 2);
+}
+
+/* Hangs low enough to bridge the panel's shadow, so the line is not cut. */
+.writeUpRow::after {
+  bottom: calc(var(--border-width-chunky) - var(--socket-height));
+}
+
+.typeAndDate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  background: var(--color-surface-raised);
+  border: var(--border-width) solid var(--tone-color);
+  font-size: var(--font-size-body-large);
+  line-height: 1;
+}
+
+.title {
+  min-width: 0;
+  font-size: var(--font-size-display-2);
+}
+
+/* The shared h4 size is smaller than this panel's body text. */
+.writeUpPanel h4 {
+  margin-top: var(--space-4);
+  font-size: var(--font-size-display-3);
+  color: var(--tone-color);
+}
+
+.writeUpPanel h4:first-child {
+  margin-top: 0;
+}
+
+.writeUpPanel img {
+  max-height: 80vh;
+}
+
+@media (max-width: 960px) {
+  .entry {
+    --gap-between-header-and-line: var(--space-6);
+    --panel-inline-padding: var(--space-5);
+  }
+
+  .title {
+    font-size: var(--font-size-display-3);
+  }
+}
+
+/* One column: the header sits right of the line, and the panel still crosses it to use the full width. */
+@media (max-width: 720px) {
+  .entry {
+    --gap-between-header-and-line: var(--space-5);
+    --panel-inline-padding: var(--space-4);
+    --socket-width: 20px;
+  }
+
+  .icon {
+    width: 32px;
+    height: 32px;
+    font-size: var(--font-size-body);
+  }
+
+  .header {
+    width: calc(100% - var(--line-centre) - var(--gap-between-header-and-line));
+    justify-self: end;
+  }
+
+  .header::after {
+    bottom: calc(var(--border-width-chunky) - var(--shadow-offset));
+  }
+
+  .headerRow::before,
+  .headerOnRight .headerRow::before {
+    left: var(--line-centre);
+  }
+
+  .writeUpPanel {
+    padding-bottom: var(--space-5);
+    font-size: var(--font-size-body);
+  }
+}

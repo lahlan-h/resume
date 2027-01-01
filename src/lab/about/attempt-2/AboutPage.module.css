@@ -1,0 +1,115 @@
+.page {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.timelineSection {
+  display: grid;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-surface);
+  border: var(--border-chunky);
+  box-shadow: var(--shadow-hard);
+}
+
+.toolbarHeading {
+  margin-right: auto;
+}
+
+.timeline {
+  --line-center: 50%;
+  position: relative;
+  /* Keeps the line and its layers from competing with the sticky site header. */
+  isolation: isolate;
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-6) 0;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--line-center) - var(--timeline-line-width) / 2);
+  width: var(--timeline-line-width);
+  background: var(--color-border);
+}
+
+/* Square stop where the line ends. */
+.timeline::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--line-center) - var(--space-2));
+  width: var(--space-4);
+  height: var(--space-4);
+  background: var(--color-border);
+}
+
+.yearGroup {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.yearRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--timeline-marker-size) minmax(0, 1fr);
+  align-items: center;
+}
+
+.yearCircle {
+  grid-column: 2;
+  display: grid;
+  place-items: center;
+  height: var(--timeline-marker-size);
+  background: var(--color-surface);
+  border: var(--border-chunky);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-3);
+  color: var(--color-accent-amber);
+}
+
+.emptyYearLabel {
+  padding-left: var(--space-4);
+}
+
+.entries {
+  display: grid;
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 720px) {
+  .toolbar {
+    padding: var(--space-4);
+  }
+
+  .toolbar :global(.mono-label) {
+    order: 1;
+    width: 100%;
+  }
+
+  .timeline {
+    --line-center: calc(var(--timeline-marker-size) / 2);
+  }
+
+  .yearRow {
+    grid-template-columns: var(--timeline-marker-size) minmax(0, 1fr);
+  }
+
+  .yearCircle {
+    grid-column: 1;
+    font-size: var(--font-size-display-4);
+  }
+}

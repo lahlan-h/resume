@@ -1,0 +1,311 @@
+.page {
+  --number-tile-size: 44px;
+  --jump-rail-width: 56px;
+  --star-label-width: 160px;
+  /* Lines the text of the opening and closing up with the text of the STAR parts, which the rail pushes right. */
+  --card-label-width: calc(var(--star-label-width) + var(--jump-rail-width) + var(--space-5));
+  --divider: var(--border-width) solid color-mix(in srgb, var(--color-border) 25%, var(--color-surface));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+/* ---------- Cards with their heading in the left column: job, opening, closing ---------- */
+.labelledCard {
+  display: grid;
+  grid-template-columns: var(--card-label-width) minmax(0, 1fr);
+  gap: var(--space-4) var(--space-5);
+}
+
+.jobDetails {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  overflow-wrap: anywhere;
+}
+
+.positionTitle {
+  padding-top: var(--space-1);
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-3);
+  line-height: var(--line-height-display);
+  color: var(--color-accent-green);
+}
+
+.closingContent {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.signatureName {
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-3);
+  color: var(--color-accent-green);
+}
+
+/* ---------- Pieces shared by the index and the fold-outs ---------- */
+.numberTile {
+  display: grid;
+  place-items: center;
+  width: var(--number-tile-size);
+  height: var(--number-tile-size);
+  border: var(--border-width) solid var(--color-accent-green);
+  background: var(--color-surface);
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-3);
+  line-height: 1;
+  color: var(--color-accent-green);
+}
+
+.numberTileOpen {
+  background: var(--color-accent-green);
+  color: var(--color-on-accent);
+}
+
+/* Numbers and icons stay level with the first line when a criterion wraps; short criteria centre on the tile. */
+.criteriaIndexButton > svg,
+.foldOutButton > svg {
+  margin-block: calc((var(--number-tile-size) - 20px) / 2);
+}
+
+.criterionText,
+.emptyIndexEntry {
+  align-self: center;
+}
+
+/* Criteria can run to thirty words, which the pixel font makes hard to read. */
+.criterionText {
+  max-width: var(--prose-width);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body-large);
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.criteriaIndexButton,
+.foldOutButton {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-4);
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  text-align: left;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.criteriaIndexButton:hover,
+.foldOutButton:hover {
+  color: var(--color-accent-amber);
+}
+
+/* ---------- Criteria index ---------- */
+.criteriaIndex {
+  background: var(--color-surface);
+  border: var(--border-width-chunky) solid var(--color-accent-green);
+  box-shadow: var(--shadow-hard);
+}
+
+.criteriaIndexHeading {
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-accent-green);
+  color: var(--color-on-accent);
+  scroll-margin-top: var(--space-9);
+}
+
+.criteriaIndexList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.criteriaIndexList li + li {
+  border-top: var(--divider);
+}
+
+.criteriaIndexButton {
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-surface);
+}
+
+.criteriaIndexButton:hover {
+  background: var(--color-surface-raised);
+}
+
+.emptyIndexEntry {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+}
+
+/* ---------- Selection criteria: jump rail beside the fold-outs ---------- */
+.criteria {
+  display: grid;
+  grid-template-columns: var(--jump-rail-width) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+  margin-top: var(--space-4);
+}
+
+.criteriaHeader {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.jumpRail {
+  position: sticky;
+  top: var(--space-9);
+  z-index: 2;
+  background: var(--color-surface);
+  border: var(--border-chunky);
+  box-shadow: var(--shadow-hard-small);
+}
+
+.jumpRailList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jumpRailButton {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--color-surface);
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-3);
+  color: var(--color-accent-green);
+  cursor: pointer;
+}
+
+.jumpRailButtonOpen {
+  background: var(--color-accent-green);
+  color: var(--color-on-accent);
+}
+
+.jumpRailButton:hover {
+  background: var(--color-accent-amber);
+  color: var(--color-on-accent);
+}
+
+/* Inside the rail the ring would be covered by the neighbouring buttons. */
+.jumpRailButton:focus-visible {
+  position: relative;
+  z-index: 1;
+}
+
+.jumpRailList li + li,
+.jumpRailList + .jumpRailButton {
+  border-top: var(--border-width) solid var(--color-surface-raised);
+}
+
+.foldOuts {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.foldOut {
+  background: var(--color-surface);
+  border: var(--border-chunky);
+  box-shadow: var(--shadow-hard);
+}
+
+.foldOutButton {
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface-raised);
+  scroll-margin-top: var(--space-9);
+}
+
+.answerPanel {
+  padding: 0 var(--space-5);
+  border-top: var(--border-chunky);
+}
+
+.starPart {
+  display: grid;
+  grid-template-columns: var(--star-label-width) minmax(0, 1fr);
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-5) 0;
+}
+
+.starPart + .starPart {
+  border-top: var(--divider);
+}
+
+.starPartLabel {
+  padding-top: var(--space-1);
+  font-size: var(--font-size-display-3);
+  color: var(--tone-color);
+}
+
+@media (max-width: 720px) {
+  .page {
+    --number-tile-size: 36px;
+    gap: var(--space-5);
+  }
+
+  .labelledCard,
+  .starPart,
+  .criteria {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .labelledCard {
+    padding: var(--space-4);
+  }
+
+  .criteriaIndexHeading,
+  .criteriaIndexButton,
+  .foldOutButton {
+    padding-inline: var(--space-4);
+  }
+
+  .criteriaIndexButton,
+  .foldOutButton {
+    gap: var(--space-3);
+  }
+
+  .criterionText {
+    font-size: var(--font-size-body);
+  }
+
+  .answerPanel {
+    padding-inline: var(--space-4);
+  }
+
+  /* The site header scrolls away at this width, so the rail becomes a bar along the top of the screen. */
+  .jumpRail {
+    top: 0;
+    display: flex;
+  }
+
+  .jumpRailList {
+    flex: 1;
+    display: flex;
+  }
+
+  .jumpRailList li {
+    flex: 1;
+  }
+
+  .jumpRailList + .jumpRailButton {
+    width: 44px;
+  }
+
+  .jumpRailList li + li,
+  .jumpRailList + .jumpRailButton {
+    border-top: 0;
+    border-left: var(--border-width) solid var(--color-surface-raised);
+  }
+}

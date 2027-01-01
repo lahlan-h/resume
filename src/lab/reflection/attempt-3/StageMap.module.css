@@ -1,0 +1,118 @@
+.map {
+  --stop-size: 56px;
+  scroll-margin-top: var(--space-9);
+}
+
+.mapCard {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.stops {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stop {
+  position: relative;
+}
+
+/* Path from this stop's numeral to the next one */
+.stop:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: calc((var(--stop-size) - var(--path-pixel-size)) / 2);
+  left: calc(var(--stop-size) + var(--space-3));
+  right: calc(var(--space-3) - var(--space-5));
+  height: var(--path-pixel-size);
+  background-image: linear-gradient(to right, var(--tone-color) 50%, transparent 50%);
+  background-repeat: round no-repeat;
+  background-size: calc(var(--path-pixel-size) * 2) 100%;
+  pointer-events: none;
+}
+
+.stopButton {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+  justify-items: start;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-small);
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+}
+
+.stopNumeral {
+  display: grid;
+  place-items: center;
+  width: var(--stop-size);
+  height: var(--stop-size);
+  padding-left: 0.125em;
+  border: var(--border-width) solid var(--tone-color);
+  background: var(--tone-color);
+  color: var(--color-on-accent);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.stopButton:hover .stopNumeral {
+  background: var(--color-surface);
+  color: var(--tone-color);
+}
+
+.stopButton:hover .stopQuestion {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 720px) {
+  .map {
+    --stop-size: 44px;
+    scroll-margin-top: var(--space-4);
+  }
+
+  .mapCard {
+    padding: var(--space-4);
+  }
+
+  .stops {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .stop:not(:last-child)::after {
+    top: calc(var(--stop-size) + var(--space-1));
+    bottom: calc(var(--space-1) - var(--space-6));
+    left: calc((var(--stop-size) - var(--path-pixel-size)) / 2);
+    right: auto;
+    width: var(--path-pixel-size);
+    height: auto;
+    background-image: linear-gradient(var(--tone-color) 50%, transparent 50%);
+    background-repeat: no-repeat round;
+    background-size: 100% calc(var(--path-pixel-size) * 2);
+  }
+
+  .stopButton {
+    grid-template-columns: var(--stop-size) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .stopNumeral {
+    /* The path starts a fixed distance down the stop, so a long question must not push the numeral down. */
+    align-self: start;
+    font-size: 1rem;
+  }
+}

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState, type MouseEvent } from 'react'
 import { NavLink, Outlet } from 'react-router-dom'
 import { profile } from '../content/profile'
 import { SITE_PAGES } from '../sitePages'
@@ -16,13 +16,21 @@ export type GlyphWallReviewContext = {
 export function SiteLayout() {
   const [glyphWallVariant, setGlyphWallVariant] = useState(DEFAULT_GLYPH_WALL_VARIANT)
   const glyphWallReviewContext: GlyphWallReviewContext = { glyphWallVariant, setGlyphWallVariant }
+  const mainContentRef = useRef<HTMLElement>(null)
+
+  // HashRouter owns the URL hash, so following "#main-content" as a normal link would open a route of that name.
+  function moveFocusToMainContent(clickEvent: MouseEvent<HTMLAnchorElement>) {
+    clickEvent.preventDefault()
+    mainContentRef.current?.focus()
+  }
+
   return (
     <>
       <DecorationErrorBoundary>
         <GlyphWall variant={glyphWallVariant} />
       </DecorationErrorBoundary>
       <div className="site-frame">
-        <a className="skip-link" href="#main-content">
+        <a className="skip-link" href="#main-content" onClick={moveFocusToMainContent}>
           Skip to content
         </a>
         <header className="site-header">
@@ -41,7 +49,7 @@ export function SiteLayout() {
             </ul>
           </nav>
         </header>
-        <main id="main-content" className="site-main" tabIndex={-1}>
+        <main id="main-content" className="site-main" tabIndex={-1} ref={mainContentRef}>
           <Outlet context={glyphWallReviewContext} />
         </main>
         <footer className="site-footer">

@@ -1,0 +1,247 @@
+/*
+ * One spine, two columns: the main column's left border runs the full height of the resume.
+ * The side panel butts against it from the left, and every heading tab and entry card hangs off it on the right.
+ */
+.resume {
+  display: grid;
+  grid-template-columns: clamp(248px, 31%, 332px) minmax(0, 1fr);
+}
+
+/* ---------- Side column ---------- */
+.sideColumn {
+  align-self: start;
+  container-type: inline-size;
+  scroll-margin: var(--space-9) 0 var(--space-4);
+  background: var(--color-surface-raised);
+  border: var(--border-chunky);
+  border-right: 0;
+  box-shadow: var(--shadow-hard);
+}
+
+.sideColumnPinned {
+  position: sticky;
+  top: var(--space-9);
+}
+
+.nameBlock {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+
+.fullName {
+  /* Sized to the panel, so the longest word of the name stays on one line at every column width. */
+  font-size: min(var(--font-size-display-1), 11cqi);
+}
+
+.profileLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sectionHeading {
+  background: var(--tone-color, var(--color-border));
+  color: var(--color-on-accent);
+}
+
+.sideSection .sectionHeading {
+  padding: var(--space-2) var(--space-5);
+  font-size: var(--font-size-display-3);
+}
+
+.sideSection .sectionItems {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+}
+
+.educationItem {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+}
+
+.educationItem + .educationItem {
+  margin-top: var(--space-3);
+}
+
+.qualification {
+  font-family: var(--font-body);
+  font-size: var(--font-size-body-large);
+  font-weight: 600;
+}
+
+.skillGroup {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.skillGroupName {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill {
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-background);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  line-height: 1.4;
+}
+
+/* ---------- Main column ---------- */
+.mainColumn {
+  /* Positioned so the cards paint over the shadow of the pinned side panel. */
+  position: relative;
+  display: grid;
+  gap: var(--space-7);
+  align-content: start;
+  border-left: var(--border-chunky);
+}
+
+.mainSection {
+  container-type: inline-size;
+}
+
+.mainSection .sectionHeading {
+  width: fit-content;
+  padding: var(--space-3) var(--space-5);
+}
+
+.mainSection .sectionItems {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.entryCard {
+  display: grid;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  background: var(--color-surface);
+  border: var(--border-chunky);
+  border-left: 0;
+  box-shadow: var(--shadow-hard);
+}
+
+.entryHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-3) var(--space-5);
+  align-items: start;
+}
+
+.entryTitles {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.entryTitle {
+  /* A multiple of the pixel font's 8px grid, so its strokes stay even. */
+  font-size: var(--font-size-body);
+}
+
+.entrySubtitle {
+  font-size: var(--font-size-body-large);
+  font-weight: 600;
+}
+
+.entryLocation {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}
+
+.entryBody {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Used in both columns ---------- */
+.dateRange {
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-background);
+  border-left: var(--border-width-chunky) solid var(--tone-color, var(--color-border));
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.dotPoints {
+  display: grid;
+  gap: var(--space-2);
+  max-width: var(--prose-width);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dotPoints > li {
+  position: relative;
+  padding-left: var(--space-5);
+  overflow-wrap: break-word;
+}
+
+.dotPoints > li::before {
+  content: '';
+  position: absolute;
+  top: calc((1lh - var(--space-2)) / 2);
+  left: 0;
+  width: var(--space-2);
+  height: var(--space-2);
+  background: var(--tone-color, var(--color-text-muted));
+}
+
+@container (max-width: 560px) {
+  .entryHeader {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+}
+
+/* One column: the spine moves to the left edge and both halves hang off it. */
+@media (max-width: 720px) {
+  .resume {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-7);
+    border-left: var(--border-chunky);
+  }
+
+  .sideColumn {
+    position: static;
+    border: var(--border-chunky);
+    border-left: 0;
+  }
+
+  .mainColumn {
+    border-left: 0;
+  }
+
+  .sideSection .sectionHeading {
+    font-size: var(--font-size-display-2);
+  }
+}

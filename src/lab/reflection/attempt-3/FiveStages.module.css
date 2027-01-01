@@ -1,0 +1,109 @@
+.page {
+  --rail-width: 120px;
+  --path-pixel-size: 12px;
+  --path-gap-height: 72px;
+}
+
+.pageTitle {
+  margin-bottom: var(--space-6);
+  font-variant-ligatures: none;
+}
+
+.stages {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pathStep {
+  position: relative;
+  padding-bottom: var(--path-gap-height);
+}
+
+/* Carries the path across the gap to the next card, in line with the path inside each card's rail. */
+.pathStep::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--border-width-chunky) + (var(--rail-width) - var(--path-pixel-size)) / 2);
+  width: var(--path-pixel-size);
+  height: var(--path-gap-height);
+  background-image: linear-gradient(transparent 50%, var(--tone-color, var(--color-border)) 50%);
+  background-position: 0 calc(var(--path-pixel-size) / -2);
+  background-size: 100% calc(var(--path-pixel-size) * 2);
+}
+
+.answerWithPhoto {
+  display: grid;
+  gap: var(--space-5) var(--space-6);
+}
+
+.answer {
+  min-width: 0;
+  max-width: var(--prose-width);
+  font-size: var(--font-size-body-large);
+}
+
+.stageNavigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: var(--border-width) dashed color-mix(in srgb, var(--tone-color) 50%, var(--color-surface));
+}
+
+.returnToMap {
+  margin-left: auto;
+}
+
+.closingPhotos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  gap: var(--space-5);
+}
+
+.references {
+  display: grid;
+  gap: var(--space-4);
+  max-width: var(--prose-width);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.references > li {
+  padding-left: var(--space-6);
+  text-indent: calc(-1 * var(--space-6));
+}
+
+@media (min-width: 1000px) {
+  .answerWithPhoto:has(> :nth-child(2)) {
+    grid-template-columns: minmax(0, 1fr) 312px;
+  }
+}
+
+@media (max-width: 720px) {
+  .page {
+    --rail-width: 72px;
+    --path-pixel-size: 8px;
+    --path-gap-height: 48px;
+  }
+
+  .pageTitle {
+    margin-bottom: var(--space-5);
+  }
+
+  .answer {
+    font-size: var(--font-size-body);
+  }
+
+  .stageNavigation {
+    gap: var(--space-3) var(--space-2);
+  }
+
+  .returnToMap {
+    margin-left: 0;
+  }
+}

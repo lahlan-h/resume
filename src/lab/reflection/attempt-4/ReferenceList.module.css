@@ -1,0 +1,41 @@
+/* Same columns as the answer sheet, so both texts share a left edge. */
+.referencesCard {
+  display: grid;
+  grid-template-columns: 220px minmax(0, var(--prose-width));
+  gap: var(--space-7);
+  align-items: start;
+  padding: var(--space-7);
+  scroll-margin-top: var(--space-9);
+}
+
+.referenceList {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.referenceEntry {
+  padding-left: var(--space-6);
+  text-indent: calc(-1 * var(--space-6));
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1000px) {
+  .referencesCard {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    padding: var(--space-6);
+  }
+
+  .referenceList {
+    max-width: var(--prose-width);
+  }
+}
+
+@media (max-width: 720px) {
+  .referencesCard {
+    padding: var(--space-5) var(--space-4);
+  }
+}

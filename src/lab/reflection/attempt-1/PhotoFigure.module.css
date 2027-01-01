@@ -1,0 +1,35 @@
+.photoFigure {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.photoFrame {
+  padding: var(--space-2);
+  background: var(--color-surface-raised);
+  border: var(--border-chunky);
+  box-shadow: var(--shadow-hard);
+}
+
+/* The frame always fills the column; a portrait photo is centred in it so it never outgrows one screen. */
+.photoFrame img {
+  width: 100%;
+  max-height: min(36rem, 75vh);
+  border: 0;
+  object-fit: contain;
+}
+
+.photoPlaceholder {
+  display: grid;
+  aspect-ratio: 3 / 2;
+}
+
+.photoPlaceholder :global(.placeholder) {
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+.photoFigure figcaption {
+  margin-top: 0;
+  line-height: 1.6;
+}

@@ -1,0 +1,382 @@
+/*
+ * One path runs down the page: stage number, tracker, S, T, A, R, next stage number, closing flag.
+ * Every node is centred on the same vertical line, which these properties place.
+ */
+.page {
+  --path-thickness: 8px;
+  --node-size: 48px;
+  --tracker-node-size: 32px;
+  --card-padding: var(--space-5);
+  --node-gap: var(--space-5);
+  --path-centre: calc(var(--card-padding) + var(--node-size) / 2);
+  --jump-offset: var(--space-9);
+
+  display: grid;
+  gap: var(--space-6);
+}
+
+/* ---------- Job and opening ---------- */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--space-5);
+}
+
+.introCard {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.positionTitle {
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-3);
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+/* ---------- List of criteria ---------- */
+.criteriaCard {
+  display: grid;
+  gap: var(--space-4);
+  scroll-margin-top: var(--jump-offset);
+}
+
+.criteriaList,
+.stageList,
+.partList,
+.tracker {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.criteriaListItem {
+  position: relative;
+}
+
+/* Path between one number and the next */
+.criteriaListItem:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: var(--space-2);
+  left: calc(var(--node-size) / 2 - var(--path-thickness) / 2);
+  width: var(--path-thickness);
+  height: 100%;
+  background: repeating-linear-gradient(to bottom, var(--color-border) 0 4px, transparent 4px 8px);
+}
+
+.criterionButton {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--tracker-node-size) minmax(0, 1fr);
+  gap: var(--node-gap);
+  width: 100%;
+  padding: var(--space-2) calc((var(--node-size) - var(--tracker-node-size)) / 2);
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  line-height: 1.5;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.criterionButtonText {
+  align-self: center;
+}
+
+.criterionButtonNumber {
+  display: grid;
+  place-items: center;
+  height: var(--tracker-node-size);
+  border: var(--border-width) solid var(--color-border);
+  background: var(--color-surface);
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-4);
+}
+
+.criterionButton:hover {
+  color: var(--color-accent-amber);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.criterionButton:hover .criterionButtonNumber {
+  border-color: var(--color-accent-amber);
+  background: var(--color-accent-amber);
+  color: var(--color-on-accent);
+}
+
+.missingCriterion {
+  color: var(--color-accent-amber);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+}
+
+/* ---------- Path between stages ---------- */
+.stageListItem {
+  position: relative;
+  padding-bottom: var(--space-8);
+}
+
+.stageListItem::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--border-width-chunky) + var(--path-centre) - var(--path-thickness) / 2);
+  width: var(--path-thickness);
+  height: var(--space-8);
+  background: repeating-linear-gradient(to bottom, var(--color-border) 0 8px, transparent 8px 16px);
+}
+
+/* ---------- Stage ---------- */
+.pathCard:global(.pixel-card) {
+  padding: 0;
+  scroll-margin-top: var(--jump-offset);
+}
+
+.railRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--node-size) minmax(0, 1fr);
+  gap: var(--node-gap);
+  padding: var(--space-5) var(--card-padding);
+}
+
+/* The rail itself; nodes are opaque and sit over it. */
+.railRow::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--path-centre) - var(--path-thickness) / 2);
+  width: var(--path-thickness);
+  background: repeating-linear-gradient(to bottom, var(--tone-color, var(--color-border)) 0 8px, transparent 8px 16px);
+}
+
+.stageHeader::before {
+  top: var(--space-6);
+}
+
+.stageNumber,
+.partNode {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--node-size);
+  height: var(--node-size);
+  font-family: var(--font-display);
+}
+
+.stageNumber {
+  background: var(--color-border);
+  color: var(--color-on-accent);
+  font-size: var(--font-size-display-2);
+}
+
+.stageHeaderText,
+.stageHeading {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.stageHeading {
+  line-height: 1.8;
+}
+
+/* ---------- Tracker across the top of a stage ---------- */
+.tracker {
+  display: flex;
+  padding: var(--space-3) var(--card-padding) var(--space-3)
+    calc(var(--path-centre) - var(--tracker-node-size) / 2);
+  border-block: var(--border-width) solid var(--color-border);
+  background: var(--color-surface-raised);
+}
+
+.trackerStep {
+  display: flex;
+  flex: 1;
+  align-items: center;
+}
+
+.trackerStep:last-child {
+  flex: none;
+}
+
+.trackerStep:not(:last-child)::after {
+  content: '';
+  flex: 1;
+  height: var(--path-thickness);
+  margin-inline: var(--space-3);
+  /* Repeated with "space" so the path never ends on a cut-off square. */
+  background: linear-gradient(to right, transparent 25%, var(--tone-color) 25% 75%, transparent 75%) space 0 0 / 16px 100%;
+}
+
+.trackerButton {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  cursor: pointer;
+}
+
+.trackerButton:hover .trackerLabel {
+  color: var(--tone-color);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.partNode {
+  border: var(--border-width-chunky) solid var(--tone-color);
+  background: var(--color-surface);
+  color: var(--tone-color);
+  font-size: var(--font-size-display-3);
+}
+
+.tracker .partNode {
+  width: var(--tracker-node-size);
+  height: var(--tracker-node-size);
+  border-width: var(--border-width);
+  font-size: var(--font-size-display-4);
+}
+
+/* The path arrives at the result, so its node is the solid one. */
+.trackerStep:last-child .partNode,
+.partRow:last-child .partNode {
+  background: var(--tone-color);
+  color: var(--color-on-accent);
+}
+
+/* ---------- Parts down the rail ---------- */
+.labelledText {
+  display: grid;
+  grid-template-columns: 176px minmax(0, 1fr);
+  gap: var(--space-5);
+  min-height: var(--node-size);
+  overflow-wrap: break-word;
+}
+
+.partHeading,
+.closingHeading {
+  align-self: start;
+  padding-block: var(--space-3);
+  scroll-margin-top: var(--jump-offset);
+}
+
+.partHeading {
+  color: var(--tone-color);
+  font-size: var(--font-size-display-3);
+}
+
+.labelledText :global(.prose) {
+  padding-top: var(--space-2);
+}
+
+.stageFooter {
+  padding-top: var(--space-2);
+}
+
+.stageButtons {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2;
+  gap: var(--space-3);
+}
+
+/* ---------- Closing ---------- */
+.closingRow::before {
+  bottom: auto;
+  height: var(--space-5);
+}
+
+.closingText {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.applicantName {
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-3);
+}
+
+@media (max-width: 960px) {
+  .intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .labelledText {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+
+  .labelledText :global(.prose) {
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .page {
+    --node-size: 36px;
+    --card-padding: var(--space-3);
+    --node-gap: var(--space-3);
+    --jump-offset: var(--space-4);
+  }
+
+  .introCard:global(.pixel-card),
+  .criteriaCard:global(.pixel-card) {
+    padding: var(--space-4) var(--card-padding);
+  }
+
+  .stageHeading {
+    font-size: var(--font-size-display-4);
+    line-height: 1.9;
+  }
+
+  .stageNumber {
+    font-size: var(--font-size-display-3);
+  }
+
+  .partNode {
+    border-width: var(--border-width);
+  }
+
+  .partHeading,
+  .closingHeading {
+    padding-block: var(--space-2);
+  }
+
+  /* Labels move under their letters, with the path running from node to node behind them. */
+  .tracker {
+    padding-inline: 0;
+  }
+
+  .trackerStep,
+  .trackerStep:last-child {
+    position: relative;
+    flex: 1 1 0;
+    justify-content: center;
+  }
+
+  .trackerStep:not(:last-child)::after {
+    position: absolute;
+    top: calc(var(--tracker-node-size) / 2 - var(--path-thickness) / 2);
+    left: calc(50% + var(--tracker-node-size) / 2);
+    width: calc(100% - var(--tracker-node-size));
+    margin-inline: 0;
+  }
+
+  .trackerButton {
+    flex-direction: column;
+    gap: var(--space-1);
+    font-size: var(--font-size-tiny);
+  }
+}

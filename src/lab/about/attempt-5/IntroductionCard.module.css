@@ -1,0 +1,117 @@
+.introductionCard {
+  --photo-diameter: 224px;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--photo-diameter) minmax(0, 1fr);
+  gap: var(--space-7);
+  align-items: start;
+  padding: var(--space-6);
+}
+
+.photoFigure {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.photo,
+.photoPlaceholder {
+  width: var(--photo-diameter);
+  height: var(--photo-diameter);
+  border: var(--border-chunky);
+  border-radius: 50%;
+}
+
+.photo {
+  object-fit: cover;
+}
+
+.photoCaption {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.photoPlaceholder {
+  display: grid;
+  overflow: hidden;
+  border-style: dashed;
+  border-color: var(--color-accent-amber);
+}
+
+.photoPlaceholder :global(.placeholder) {
+  align-content: center;
+  padding: var(--space-5);
+  border: 0;
+  text-align: center;
+}
+
+.introduction {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.nameRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-5);
+}
+
+/* The flexible basis lets the badges wrap among themselves beside the name before dropping below it. */
+.badgeList {
+  flex: 1 1 200px;
+}
+
+.badgeList,
+.linkList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linkList {
+  gap: var(--space-4);
+}
+
+.badgeList li {
+  display: flex;
+}
+
+.aboutMe {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.aboutMeHeading {
+  font-size: var(--font-size-display-3);
+  color: var(--color-accent-green);
+}
+
+@media (max-width: 900px) {
+  .introductionCard {
+    --photo-diameter: 176px;
+    gap: var(--space-6);
+  }
+
+  .photoPlaceholder :global(.placeholder) {
+    padding: var(--space-4);
+  }
+}
+
+@media (max-width: 720px) {
+  .introductionCard {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    padding: var(--space-5) var(--space-4);
+  }
+
+  .photoFigure,
+  .photoPlaceholder {
+    justify-self: center;
+  }
+}

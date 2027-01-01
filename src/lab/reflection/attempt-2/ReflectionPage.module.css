@@ -1,0 +1,318 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.railAndSections {
+  display: grid;
+  grid-template-columns: 288px minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+/* ---------- Contents rail ---------- */
+.contentsRail {
+  position: sticky;
+  top: var(--space-9);
+  align-self: start;
+  max-height: calc(100vh - var(--space-9) - var(--space-5));
+  overflow-y: auto;
+  background: var(--color-surface);
+  border: var(--border-chunky);
+  box-shadow: var(--shadow-hard);
+}
+
+.railTitle {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--border-chunky);
+  background: var(--color-surface-raised);
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-3);
+}
+
+.contentsList {
+  display: grid;
+  margin: 0;
+  padding: var(--space-2);
+  list-style: none;
+}
+
+.contentsButton {
+  display: grid;
+  grid-template-columns: var(--space-5) minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: start;
+  width: 100%;
+  padding: var(--space-2);
+  border: var(--border-width) solid transparent;
+  background: none;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--font-size-small);
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* The list sits flush against the scrolling rail's edge, which would clip a ring drawn outside the button. */
+.contentsButton:focus-visible {
+  outline-offset: -3px;
+}
+
+.contentsButton:hover {
+  border-color: var(--color-border);
+}
+
+.contentsButton[aria-current] {
+  background: var(--color-accent-green);
+  border-color: var(--color-accent-green);
+  color: var(--color-on-accent);
+  font-weight: 500;
+}
+
+/* The amber ring is hard to see against green, so a dark line separates them. */
+.contentsButton[aria-current]:focus-visible {
+  box-shadow: inset 0 0 0 var(--border-width) var(--color-on-accent);
+}
+
+.contentsMarker {
+  display: grid;
+  place-items: center;
+  min-height: 21px;
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-4);
+  color: var(--color-accent-green);
+}
+
+.contentsButton[aria-current] .contentsMarker {
+  color: inherit;
+}
+
+.phoneMenuButton {
+  display: none;
+}
+
+/* ---------- Section cards ---------- */
+.sections {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.sectionCard {
+  padding: 0;
+  scroll-margin-top: var(--space-9);
+}
+
+.sectionTitleBar {
+  display: grid;
+  grid-template-columns: var(--space-8) minmax(0, 1fr);
+  border-bottom: var(--border-width-chunky) solid var(--tone-color, var(--color-border));
+  background: var(--color-surface-raised);
+}
+
+.sectionMarker {
+  display: grid;
+  place-items: center;
+  border-right: var(--border-width-chunky) solid var(--tone-color, var(--color-border));
+  color: var(--color-accent-green);
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-2);
+}
+
+.sectionCardBeingRead .sectionMarker {
+  background: var(--color-accent-green);
+  color: var(--color-on-accent);
+}
+
+.sectionHeading {
+  padding: var(--space-4) var(--space-5);
+}
+
+.sectionBody {
+  padding: var(--space-5);
+}
+
+/* ---------- Photos ---------- */
+.photoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* With an odd number of photos the first one takes a full row, so no cell is left empty. */
+.photoGrid > li:first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
+}
+
+/* Every photo gets the same frame and is shown whole: portrait photos are centred with bars either side. */
+.photo img,
+.photoPlaceholder {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: var(--color-background);
+}
+
+.photoGrid > li:first-child:nth-last-child(odd) img,
+.photoPlaceholder:first-child {
+  aspect-ratio: 3 / 2;
+}
+
+.photoPlaceholder :global(.placeholder) {
+  height: 100%;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}
+
+/* ---------- References ---------- */
+.referenceList {
+  display: grid;
+  gap: var(--space-4);
+  max-width: var(--prose-width);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.referenceList li {
+  padding-left: var(--space-6);
+  text-indent: calc(-1 * var(--space-6));
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Narrow windows and tablets: a slimmer rail ---------- */
+@media (max-width: 960px) {
+  .railAndSections {
+    grid-template-columns: 224px minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .contentsButton {
+    gap: var(--space-2);
+  }
+
+  .sectionTitleBar {
+    grid-template-columns: var(--space-7) minmax(0, 1fr);
+  }
+
+  .sectionHeading {
+    padding: var(--space-3) var(--space-4);
+  }
+}
+
+/* ---------- Short windows: tighter items, so the whole rail fits without scrolling where it can ---------- */
+@media (max-height: 740px) and (min-width: 721px) {
+  .contentsButton {
+    padding-block: var(--space-1);
+  }
+
+  .railTitle {
+    padding-block: var(--space-2);
+  }
+}
+
+/* ---------- Phones: the rail becomes a menu bar stuck to the top ---------- */
+@media (max-width: 720px) {
+  .page {
+    gap: var(--space-5);
+  }
+
+  /* Not a grid here: a sticky item cannot travel outside its own grid row. */
+  .railAndSections {
+    display: block;
+  }
+
+  .contentsRail {
+    top: 0;
+    z-index: 4;
+    max-height: none;
+    margin-bottom: var(--space-5);
+    overflow: visible;
+  }
+
+  .railTitle {
+    display: none;
+  }
+
+  .phoneMenuButton {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--space-3);
+    align-items: center;
+    width: 100%;
+    min-height: var(--space-7);
+    padding: var(--space-2) var(--space-3);
+    border: 0;
+    background: var(--color-surface-raised);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--font-size-small);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  /* The bar touches the top of the window, so an outside ring would be cut off. */
+  .phoneMenuButton:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .phoneMenuLabel {
+    font-family: var(--font-display);
+    font-size: var(--font-size-display-4);
+    color: var(--color-accent-green);
+  }
+
+  .phoneMenuSectionBeingRead {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .phoneMenuButton[aria-expanded='true'] .phoneMenuArrow {
+    transform: scaleY(-1);
+  }
+
+  .contentsList {
+    display: none;
+  }
+
+  .contentsListOpenOnPhone {
+    position: absolute;
+    top: 100%;
+    /* Lines the panel's border up with the bar's border. */
+    left: calc(-1 * var(--border-width-chunky));
+    right: calc(-1 * var(--border-width-chunky));
+    display: grid;
+    max-height: calc(100vh - var(--space-9));
+    overflow-y: auto;
+    border: var(--border-chunky);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-hard);
+  }
+
+  .sections {
+    gap: var(--space-5);
+  }
+
+  .sectionCard {
+    scroll-margin-top: calc(var(--space-8) + var(--space-3));
+  }
+
+  .sectionBody {
+    padding: var(--space-4);
+  }
+
+  .photoGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .photoGrid > li:first-child:nth-last-child(odd) img,
+  .photoPlaceholder:first-child {
+    aspect-ratio: 4 / 3;
+  }
+}

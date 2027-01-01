@@ -1,0 +1,62 @@
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  overflow-wrap: anywhere;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.title {
+  min-width: 0;
+}
+
+.icon {
+  flex-shrink: 0;
+  font-size: 1.25rem;
+  line-height: calc(var(--font-size-display-3) * var(--line-height-display));
+  color: var(--tone-color);
+}
+
+.writeUpBox {
+  padding: var(--space-4);
+}
+
+/* Stops one long word from widening the write-up past its box, so that it wraps instead. */
+.writeUpBox > :global(.prose) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Until there is a write-up, the dashed placeholder stands in for the box instead of sitting inside a second frame. */
+.writeUpBox:has(> :global(.placeholder)) {
+  display: grid;
+  min-height: 160px;
+  padding: 0;
+  border: 0;
+}
+
+.writeUpBox > :global(.placeholder) {
+  align-content: start;
+}
+
+@media (max-width: 960px) {
+  .card {
+    padding: var(--space-4);
+  }
+}
+
+@media (max-width: 720px) {
+  .writeUpBox {
+    padding: var(--space-3);
+  }
+}

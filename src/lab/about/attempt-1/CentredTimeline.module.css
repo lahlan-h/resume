@@ -1,0 +1,148 @@
+.timeline {
+  --gap-beside-line: var(--space-7);
+  --line-centre: 50%;
+  --node-size: var(--space-4);
+
+  position: relative;
+  display: grid;
+  gap: var(--space-7);
+  padding-bottom: var(--space-7);
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--line-centre) - var(--timeline-line-width) / 2);
+  width: var(--timeline-line-width);
+  background: var(--color-border);
+}
+
+/* Square cap that finishes the line below the latest entry. */
+.timeline::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--line-centre) - var(--node-size) / 2);
+  width: var(--node-size);
+  height: var(--node-size);
+  background: var(--color-border);
+}
+
+.yearGroup {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+/*
+ * Each entry spans two rows and starts one row after the entry before it, so neighbours on opposite sides
+ * interlock while entries on the same side can never overlap, whatever their heights.
+ */
+.entries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6) calc(var(--gap-beside-line) * 2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  /* Centres the connector on the card's row of type badge and date. */
+  --connector-centre: 42px;
+
+  position: relative;
+  grid-row: var(--row-within-year) / span 2;
+  align-self: start;
+}
+
+.left {
+  grid-column: 1;
+}
+
+.right {
+  grid-column: 2;
+}
+
+.entry::before,
+.entry::after {
+  content: '';
+  position: absolute;
+  background: var(--tone-color);
+}
+
+.entry::before {
+  top: calc(var(--connector-centre) - var(--timeline-line-width) / 2);
+  width: var(--gap-beside-line);
+  height: var(--timeline-line-width);
+}
+
+.entry::after {
+  top: calc(var(--connector-centre) - var(--node-size) / 2);
+  width: var(--node-size);
+  height: var(--node-size);
+}
+
+.left::before {
+  left: 100%;
+}
+
+.left::after {
+  left: calc(100% + var(--gap-beside-line) - var(--node-size) / 2);
+}
+
+.right::before {
+  right: 100%;
+}
+
+.right::after {
+  right: calc(100% + var(--gap-beside-line) - var(--node-size) / 2);
+}
+
+@media (max-width: 960px) {
+  .timeline {
+    --gap-beside-line: var(--space-6);
+  }
+
+  .entry {
+    --connector-centre: 34px;
+  }
+}
+
+@media (max-width: 720px) {
+  .timeline {
+    --gap-beside-line: var(--space-5);
+    --line-centre: calc(var(--timeline-marker-size) / 2);
+    --node-size: var(--space-3);
+
+    gap: var(--space-6);
+  }
+
+  .yearGroup {
+    gap: var(--space-5);
+  }
+
+  .entries {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    margin-left: calc(var(--line-centre) + var(--gap-beside-line));
+  }
+
+  .entry {
+    grid-area: auto;
+  }
+
+  .left::before {
+    right: 100%;
+    left: auto;
+  }
+
+  .left::after {
+    right: calc(100% + var(--gap-beside-line) - var(--node-size) / 2);
+    left: auto;
+  }
+}

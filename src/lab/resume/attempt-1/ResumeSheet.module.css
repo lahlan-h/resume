@@ -1,0 +1,152 @@
+.sheet {
+  --sheet-inline-padding: var(--space-7);
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.sheetHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-6) var(--sheet-inline-padding);
+}
+
+.profileLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--font-mono);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-5) var(--sheet-inline-padding) var(--space-6);
+  border-top: var(--border-chunky);
+}
+
+.sectionHeading {
+  color: var(--color-accent-green);
+}
+
+.item {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.item + .item {
+  padding-top: var(--space-5);
+  border-top: var(--border-width) solid var(--color-surface-raised);
+}
+
+.itemHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-5);
+}
+
+.itemHeader h3 {
+  text-wrap: balance;
+}
+
+.itemSubtitle {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.itemSubtitle strong {
+  font-weight: 600;
+}
+
+.itemLocation {
+  color: var(--color-text-muted);
+}
+
+.itemDates {
+  grid-column: 2;
+  grid-row: 1;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.dotPoints {
+  display: grid;
+  gap: var(--space-1);
+  max-width: var(--prose-width);
+  margin: 0;
+  padding-left: var(--space-5);
+  list-style: square;
+}
+
+.dotPoints li::marker {
+  color: var(--color-accent-green);
+}
+
+.skillGroups {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+}
+
+.skillGroup {
+  display: grid;
+  grid-template-columns: 208px minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-2) var(--space-5);
+}
+
+.skillGroup dt {
+  font-weight: 600;
+}
+
+.skillGroup dd {
+  margin: 0;
+}
+
+.skillChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Product names keep their own capitals, and a long one wraps instead of widening a phone screen. */
+.skillChips :global(.badge) {
+  border-color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: normal;
+}
+
+@media (max-width: 720px) {
+  .sheet {
+    --sheet-inline-padding: var(--space-4);
+  }
+
+  .sheetHeader {
+    padding-block: var(--space-5);
+  }
+
+  .itemHeader,
+  .skillGroup {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .itemSubtitle,
+  .itemDates {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}

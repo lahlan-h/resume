@@ -1,0 +1,297 @@
+/*
+ * Every row shares one set of columns: date gutter, rail, content. The rail is drawn per section,
+ * centred in its column, so nodes, connectors and the skills table divider all meet the same line.
+ */
+.resumePage {
+  /* Exactly one 'Mon YYYY – Mon YYYY' at the body size in the mono face, rounded up to the 4px grid. */
+  --date-gutter-width: 184px;
+  --rail-column-width: 32px;
+  --rail-column-gap: var(--space-4);
+  --rail-width: var(--timeline-line-width);
+  --rail-centre: calc(var(--date-gutter-width) + var(--rail-column-gap) + var(--rail-column-width) / 2);
+  --section-node-size: 32px;
+  --item-node-size: 20px;
+  /* Lines the node and date up with the first line of the card's title. */
+  --item-node-offset: 28px;
+  display: grid;
+  gap: var(--space-8);
+}
+
+/* ---------- Header ---------- */
+.resumeHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding-bottom: var(--space-5);
+  border-bottom: var(--border-chunky);
+}
+
+.nameBlock {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.documentLabel {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--color-accent-amber);
+}
+
+.profileLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Rail ---------- */
+.railSection {
+  position: relative;
+  display: grid;
+  gap: var(--space-5);
+}
+
+.railSection::before {
+  content: '';
+  position: absolute;
+  /* Starts behind the section node, so it never shows above it. */
+  top: var(--space-3);
+  bottom: 0;
+  left: calc(var(--rail-centre) - var(--rail-width) / 2);
+  width: var(--rail-width);
+  background: var(--color-border);
+}
+
+.sectionHeadingRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--rail-column-width) minmax(0, 1fr);
+  column-gap: var(--rail-column-gap);
+  align-items: center;
+  padding-left: calc(var(--date-gutter-width) + var(--rail-column-gap));
+}
+
+.sectionNode {
+  justify-self: center;
+  width: var(--section-node-size);
+  height: var(--section-node-size);
+  border: var(--border-chunky);
+  background: var(--tone-color, var(--color-border));
+  box-shadow: inset 0 0 0 var(--border-width-chunky) var(--color-background);
+}
+
+/* ---------- Dated items ---------- */
+.datedItems {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.datedItem {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--date-gutter-width) var(--rail-column-width) minmax(0, 1fr);
+  column-gap: var(--rail-column-gap);
+  align-items: start;
+}
+
+.dateRange {
+  margin-top: var(--item-node-offset);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  line-height: var(--item-node-size);
+  white-space: nowrap;
+}
+
+.itemNode {
+  position: relative;
+  justify-self: center;
+  width: var(--item-node-size);
+  height: var(--item-node-size);
+  margin-top: var(--item-node-offset);
+  border: var(--border-chunky);
+  background: var(--tone-color);
+}
+
+/* Connector from the node to the card */
+.itemNode::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - var(--rail-width) / 2);
+  left: 100%;
+  width: calc(var(--rail-column-gap) + (var(--rail-column-width) - var(--item-node-size)) / 2 + var(--border-width-chunky));
+  height: var(--rail-width);
+  background: var(--color-border);
+}
+
+.itemCard {
+  position: relative;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.itemHeader {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.itemSubheading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-4);
+}
+
+.itemSubtitle {
+  font-size: var(--font-size-body-large);
+  font-weight: 600;
+}
+
+.itemLocation {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}
+
+.technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dotPoints {
+  display: grid;
+  gap: var(--space-2);
+  max-width: var(--prose-width);
+  margin: 0;
+  padding-left: var(--space-5);
+  list-style: square;
+  overflow-wrap: break-word;
+}
+
+.dotPoints li::marker {
+  color: var(--tone-color);
+}
+
+/* ---------- Technical skills ---------- */
+.skillsTable {
+  position: relative;
+  width: 100%;
+  table-layout: fixed;
+  border: var(--border-chunky);
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-hard);
+}
+
+.skillGroupName,
+.skillsCell {
+  padding: var(--space-3) var(--space-4);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+.skillGroupName {
+  /* Puts the column divider exactly on the rail, allowing for the table's own border. */
+  width: calc(var(--rail-centre) + var(--rail-width) / 2 - var(--border-width-chunky));
+  border-right: var(--border-chunky);
+  background: var(--color-surface-raised);
+  font-weight: 600;
+}
+
+/* Row lines are inset shadows because real borders would notch the column divider where they meet. */
+.skillsTable tr + tr > .skillGroupName {
+  box-shadow: inset 0 var(--border-width) 0 var(--color-surface);
+}
+
+.skillsTable tr + tr > .skillsCell {
+  box-shadow: inset 0 var(--border-width) 0 var(--color-surface-raised);
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.skill::before {
+  content: '';
+  flex-shrink: 0;
+  width: var(--space-2);
+  height: var(--space-2);
+  background: var(--color-accent-pink);
+}
+
+/* ---------- Phone: the date folds above its card, the rail moves to the left edge ---------- */
+@media (max-width: 720px) {
+  .resumePage {
+    --rail-column-width: 24px;
+    --rail-column-gap: var(--space-3);
+    --rail-centre: calc(var(--rail-column-width) / 2);
+    --section-node-size: 24px;
+    gap: var(--space-7);
+  }
+
+  .sectionHeadingRow {
+    padding-left: 0;
+  }
+
+  .datedItem {
+    grid-template-columns: var(--rail-column-width) minmax(0, 1fr);
+    row-gap: var(--space-2);
+  }
+
+  .itemNode,
+  .dateRange {
+    grid-row: 1;
+    margin-top: 0;
+  }
+
+  .itemNode {
+    grid-column: 1;
+  }
+
+  .itemNode::after {
+    content: none;
+  }
+
+  .dateRange,
+  .itemCard {
+    grid-column: 2;
+  }
+
+  .datedItem .itemCard {
+    padding: var(--space-4);
+  }
+
+  .skillGroupName {
+    width: 40%;
+    font-size: var(--font-size-small);
+  }
+
+  .skillGroupName,
+  .skillsCell {
+    padding: var(--space-3);
+  }
+}

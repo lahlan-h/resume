@@ -1,0 +1,259 @@
+.window {
+  /* Wide enough for 'Mon YYYY – Mon YYYY' at the small mono size, so every date fits on one line. */
+  --record-column-width: 176px;
+  --fact-name-column-width: 112px;
+  --quiet-rule-color: color-mix(in srgb, var(--color-border) 28%, var(--color-surface));
+
+  background: var(--color-surface);
+  border: var(--border-chunky);
+  box-shadow: var(--shadow-hard);
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.titleBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) var(--space-6);
+  background: var(--color-border);
+  color: var(--color-on-accent);
+}
+
+.titleBarLabel {
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.windowControls {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.windowControl {
+  width: var(--space-3);
+  height: var(--space-3);
+  border: var(--border-width) solid var(--color-on-accent);
+}
+
+.screen {
+  display: grid;
+  gap: var(--space-7);
+  padding: var(--space-6) var(--space-6) var(--space-7);
+}
+
+.resumeHeader {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.blockCursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1em;
+  margin-left: 0.15em;
+  vertical-align: -0.1em;
+  background: var(--color-accent-green);
+}
+
+.headerFacts,
+.factList,
+.skillTable {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.headerFactRow,
+.skillRow,
+.record {
+  display: grid;
+  grid-template-columns: var(--record-column-width) minmax(0, 1fr);
+  column-gap: var(--space-5);
+}
+
+.factName {
+  /* Matches the line box of the larger value beside it so the two baselines line up. */
+  line-height: calc(var(--font-size-body) * var(--line-height-body));
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+}
+
+.factValue {
+  min-width: 0;
+  margin: 0;
+}
+
+.linkList,
+.tagList,
+.recordList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linkList,
+.tagList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+}
+
+.tagList {
+  column-gap: var(--space-4);
+}
+
+.jumpButton {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--color-accent-cyan);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.jumpButton:hover {
+  color: var(--color-accent-amber);
+}
+
+.section {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  scroll-margin-top: var(--space-9);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-display-2);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent-green);
+}
+
+.sectionHeading::after {
+  content: '';
+  flex: 1;
+  height: var(--border-width);
+  background: var(--color-accent-green);
+}
+
+.recordList {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.recordList > li + li {
+  padding-top: var(--space-5);
+  border-top: var(--border-width) dotted var(--quiet-rule-color);
+}
+
+.recordDates {
+  line-height: calc(var(--font-size-body-large) * 1.5);
+  font-size: var(--font-size-small);
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--color-accent-amber);
+}
+
+.recordBody {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.recordTitle {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-body-large);
+  font-weight: 700;
+}
+
+.factRow {
+  display: grid;
+  grid-template-columns: var(--fact-name-column-width) minmax(0, 1fr);
+  column-gap: var(--space-5);
+}
+
+.prominentValue {
+  font-weight: 700;
+}
+
+.tag::before,
+.tag::after {
+  color: var(--color-accent-green);
+}
+
+/* The empty alternative text keeps screen readers from announcing the brackets. */
+.tag::before {
+  content: '[' / '';
+}
+
+.tag::after {
+  content: ']' / '';
+}
+
+.dotPoints {
+  display: grid;
+  gap: var(--space-2);
+  max-width: var(--prose-width);
+  margin: 0;
+  padding-left: 2ch;
+  list-style-type: '- ';
+}
+
+.dotPoints > li::marker {
+  color: var(--color-accent-green);
+}
+
+.skillTable {
+  gap: var(--space-3);
+}
+
+.skillGroupName {
+  font-weight: 500;
+}
+
+@media (max-width: 960px) {
+  .factRowLongValue {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-1);
+  }
+}
+
+@media (max-width: 720px) {
+  .titleBar {
+    padding-inline: var(--space-3);
+  }
+
+  .screen {
+    padding: var(--space-5) var(--space-3) var(--space-6);
+  }
+
+  .headerFacts {
+    gap: var(--space-3);
+  }
+
+  .headerFactRow,
+  .skillRow,
+  .record {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--space-1);
+  }
+
+  .factRow:not(.factRowLongValue) {
+    column-gap: var(--space-3);
+  }
+
+  .skillTable {
+    gap: var(--space-4);
+  }
+}

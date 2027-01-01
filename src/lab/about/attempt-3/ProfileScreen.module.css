@@ -1,0 +1,174 @@
+/*
+ * Window frames in this attempt draw their border from four unblurred box-shadows, one per side.
+ * Nothing fills the corners, which leaves the one-pixel notch of a retro game window.
+ */
+.screen {
+  position: relative;
+  display: grid;
+  grid-template-areas:
+    'portrait details'
+    'links details';
+  grid-template-columns: 224px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: var(--space-4) var(--space-6);
+  align-items: start;
+  margin: var(--border-width-chunky);
+  padding: calc(var(--space-6) + var(--space-1));
+  background: var(--color-surface);
+  box-shadow:
+    0 calc(-1 * var(--border-width-chunky)) 0 var(--color-border),
+    0 var(--border-width-chunky) 0 var(--color-border),
+    calc(-1 * var(--border-width-chunky)) 0 0 var(--color-border),
+    var(--border-width-chunky) 0 0 var(--color-border),
+    var(--space-2) var(--space-3) 0 var(--color-shadow),
+    var(--space-3) var(--space-2) 0 var(--color-shadow);
+}
+
+/* Second line just inside the frame */
+.screen::before {
+  content: '';
+  position: absolute;
+  inset: var(--space-2);
+  border: var(--border-width) solid color-mix(in srgb, var(--color-border) 28%, var(--color-surface));
+  pointer-events: none;
+}
+
+.portrait {
+  position: relative;
+  grid-area: portrait;
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.portraitSlot {
+  padding: var(--space-3);
+  margin: var(--border-width-chunky);
+  background: repeating-conic-gradient(var(--color-surface-raised) 0 25%, var(--color-background) 0 50%) 0 0 /
+    var(--space-4) var(--space-4);
+  box-shadow:
+    0 calc(-1 * var(--border-width-chunky)) 0 var(--color-accent-amber),
+    0 var(--border-width-chunky) 0 var(--color-accent-amber),
+    calc(-1 * var(--border-width-chunky)) 0 0 var(--color-accent-amber),
+    var(--border-width-chunky) 0 0 var(--color-accent-amber);
+}
+
+.portraitPhoto {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: var(--border-chunky);
+  border-radius: 50%;
+}
+
+.portraitPlaceholder :global(.placeholder) {
+  aspect-ratio: 1;
+  align-content: center;
+  border-width: var(--border-width-chunky);
+  border-radius: 50%;
+  text-align: center;
+}
+
+.portraitCaption {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.details {
+  position: relative;
+  grid-area: details;
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.namePlate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+.badgeList {
+  display: flex;
+  flex: 1 1 240px;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dialogueBox {
+  display: grid;
+  gap: var(--space-4);
+  margin: var(--border-width);
+  padding: var(--space-5);
+  background: var(--color-surface-raised);
+  box-shadow:
+    0 calc(-1 * var(--border-width)) 0 var(--color-text-muted),
+    0 var(--border-width) 0 var(--color-text-muted),
+    calc(-1 * var(--border-width)) 0 0 var(--color-text-muted),
+    var(--border-width) 0 0 var(--color-text-muted);
+}
+
+.dialogueHeading {
+  font-size: var(--font-size-display-3);
+  color: var(--color-accent-amber);
+}
+
+.linkMenu {
+  display: flex;
+  flex-wrap: wrap;
+  grid-area: links;
+  gap: var(--space-2) var(--space-5);
+  margin: 0 var(--space-1);
+  padding: 0;
+  list-style: none;
+}
+
+.linkMenuItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) 0;
+  font-family: var(--font-display);
+  font-size: var(--font-size-display-4);
+  line-height: var(--line-height-display);
+}
+
+/* Menu cursor: a stepped arrowhead */
+.linkMenuItem::before {
+  content: '';
+  width: 12px;
+  height: 20px;
+  background: currentColor;
+  clip-path: polygon(
+    0 0, 4px 0, 4px 4px, 8px 4px, 8px 8px, 12px 8px, 12px 12px, 8px 12px, 8px 16px, 4px 16px, 4px 20px, 0 20px
+  );
+}
+
+@media (max-width: 720px) {
+  .screen {
+    grid-template-areas:
+      'portrait'
+      'details'
+      'links';
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: var(--space-5);
+    padding: var(--space-5);
+  }
+
+  .portrait {
+    width: 208px;
+    max-width: 100%;
+    margin: var(--space-2) auto 0;
+  }
+
+  .dialogueBox {
+    padding: var(--space-4);
+  }
+}
