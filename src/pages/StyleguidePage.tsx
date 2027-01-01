@@ -27,14 +27,20 @@ const TYPE_SCALE_SAMPLES = [
   { tokenName: '--font-size-display-1', fontToken: '--font-display', usage: 'h1, page title' },
   { tokenName: '--font-size-display-2', fontToken: '--font-display', usage: 'h2, section heading' },
   { tokenName: '--font-size-display-3', fontToken: '--font-display', usage: 'h3, card title' },
-  { tokenName: '--font-size-display-4', fontToken: '--font-display', usage: 'h4, buttons' },
+  { tokenName: '--font-size-display-4', fontToken: '--font-display', usage: 'h4, sub-heading in a write-up' },
   { tokenName: '--font-size-body-large', fontToken: '--font-body', usage: 'Lead paragraph' },
   { tokenName: '--font-size-body', fontToken: '--font-body', usage: 'Body text' },
   { tokenName: '--font-size-small', fontToken: '--font-mono', usage: 'Dates, labels, captions' },
   { tokenName: '--font-size-tiny', fontToken: '--font-mono', usage: 'Badges' },
 ]
 
-const DISPLAY_FONT_CANDIDATES = ['Press Start 2P', 'Pixelify Sans', 'Silkscreen', 'VT323']
+const DISPLAY_FONT_CANDIDATES = [
+  { fontFamilyName: 'IBM Plex Mono', fontWeight: 600, note: 'in use, same as the navigation' },
+  { fontFamilyName: 'Pixelify Sans', fontWeight: 500, note: 'candidate' },
+  { fontFamilyName: 'Silkscreen', fontWeight: 400, note: 'candidate' },
+  { fontFamilyName: 'VT323', fontWeight: 400, note: 'candidate' },
+  { fontFamilyName: 'Press Start 2P', fontWeight: 400, note: 'the earlier choice' },
+]
 
 const ACCENT_TONES: AccentTone[] = ['green', 'amber', 'cyan', 'pink']
 
@@ -48,7 +54,7 @@ const SAMPLE_TIMELINE_ENTRIES: TimelineEntry[] = [
 ]
 
 const IDEAS_TO_TRY = [
-  'Swap the display font: compare the four candidates under Type.',
+  'Swap the heading font: compare the candidates under Type.',
   'CRT scanline overlay on cards or on the photo only.',
   'Dithered or duotone treatment for photos so they sit inside the palette.',
   'Pixel-art icons (16×16) for timeline entry types instead of text glyphs.',
@@ -151,17 +157,30 @@ export function StyleguidePage() {
               <span className="mono-label">
                 {tokenName} · {usage}
               </span>
-              <span style={{ fontFamily: `var(${fontToken})`, fontSize: `var(${tokenName})` }}>{SAMPLE_TEXT}</span>
+              <span
+                style={{
+                  fontFamily: `var(${fontToken})`,
+                  fontSize: `var(${tokenName})`,
+                  fontWeight: fontToken === '--font-display' ? 'var(--font-weight-display)' : undefined,
+                }}
+              >
+                {SAMPLE_TEXT}
+              </span>
             </div>
           ))}
         </PixelCard>
         <h3>Display font candidates</h3>
         <PixelCard className="stack">
-          {DISPLAY_FONT_CANDIDATES.map((fontFamilyName) => (
+          {DISPLAY_FONT_CANDIDATES.map(({ fontFamilyName, fontWeight, note }) => (
             <div key={fontFamilyName} className="styleguide-type-row">
-              <span className="mono-label">{fontFamilyName}</span>
-              <span style={{ fontFamily: `'${fontFamilyName}'`, fontSize: 'var(--font-size-display-2)' }}>
+              <span className="mono-label">
+                {fontFamilyName} · {note}
+              </span>
+              <span style={{ fontFamily: `'${fontFamilyName}'`, fontWeight, fontSize: 'var(--font-size-display-2)' }}>
                 Lachlan Head · Internship reflection
+              </span>
+              <span className="heading-label" style={{ fontFamily: `'${fontFamilyName}'`, fontWeight, fontSize: 'var(--font-size-display-3)' }}>
+                Technical skills
               </span>
             </div>
           ))}
