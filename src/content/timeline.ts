@@ -34,7 +34,7 @@ export const timelineEntries: TimelineEntry[] = [
     body: [],
   },
   {
-    date: '2026-01',
+    date: '2026-05',
     type: 'experience',
     title: 'Software Developer Intern at CyberCX',
     blurb: '',

@@ -45,13 +45,13 @@ export const resume: Resume = {
       roleTitle: `Software Developer Intern`,
       organisation: `CyberCX`,
       location: `South Australia`,
-      startDate: '2026-01',
+      startDate: '2026-05',
       endDate: '2026-07',
       technologies: ['SvelteKit', 'NodeJS'],
       highlights: [
-        `Assisting in developing and implement cybersecurity solutions for enterprise clients`,
+        `Assisting in developing and implementing cybersecurity solutions for enterprise clients`,
         `Working with SvelteKit and NodeJS to deliver operational outcomes`,
-        `Collaborate with cybersecurity engineers and consultants to deliver client projects`,
+        `Collaborating with cybersecurity engineers and consultants to deliver client projects`,
       ],
     },
     {

@@ -19,7 +19,7 @@ export const reflection: Reflection = {
       heading: `What did I expect before I started?`,
       placeholderPrompt: 'What you expected of the internship, the work and yourself before starting.',
       paragraphs: [
-        `Before starting at CyberCX I expected the stereotypical workplace I’ve seen online. I expected to be given simple jobs in bug fixes, documentation. I expected my Information Security sub-major to be utilised more than my coding abilities, since the company was cyber-security focused. I expected a very formal workplace, with structure.`,
+        `Before starting at CyberCX I expected the stereotypical workplace I’ve seen online. I expected to be given simple jobs in bug fixes, documentation. I expected my Information Security sub-major to be utilised more than my coding abilities, since the company was cybersecurity focused. I expected a very formal workplace, with structure.`,
       ],
     },
     {
