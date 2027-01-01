@@ -4,6 +4,7 @@ import type { Resume } from './types'
  * How to edit the resume:
  *   - Any order is fine: the page sorts each section most recent first.
  *   - Dates are 'YYYY-MM' (for example '2026-01'). The page writes them as "Jan 2026 – Jul 2026".
+ *   - For something still going, leave the endDate line out: the page writes "Present".
  *   - details and highlights are dot points: one piece of text between backticks (`like this`) per dot point,
  *     followed by a comma. Inside the backticks you can type apostrophes and quotation marks freely.
  *   - skills and technologies are short names between quotes, separated by commas.
@@ -16,7 +17,6 @@ export const resume: Resume = {
       qualification: `Bachelor of Engineering (Honours)`,
       institution: `University of Technology Sydney (UTS)`,
       startDate: '2023-02',
-      endDate: '2026-12',
       details: [
         `Majoring in Software Engineering`,
         `Sub-major in Information Security`,
@@ -29,15 +29,15 @@ export const resume: Resume = {
       startDate: '2017-02',
       endDate: '2022-09',
       details: [
-        `First place in Software Design Development in years 11 and 12`,
-        `Received highest mark in Software Design Development Major Work (97%)`,
+        `First place in Software Design and Development in years 11 and 12`,
+        `Received highest mark in Software Design and Development Major Work (97%)`,
       ],
     },
   ],
   skillGroups: [
     { groupName: 'Languages', skills: ['C', 'C++', 'C#', 'Java', 'JavaScript', 'HTML', 'CSS', 'Python'] },
-    { groupName: 'Systems', skills: ['Windows', 'MacOS', 'Linux (Red hat, Ubuntu, Kali, Raspbian)'] },
-    { groupName: 'Software', skills: ['Wireshark', 'PuTTY', 'GitHub', 'GitLab', 'VSCode'] },
+    { groupName: 'Systems', skills: ['Windows', 'macOS', 'Linux (Red Hat, Ubuntu, Kali, Raspbian)'] },
+    { groupName: 'Software', skills: ['Wireshark', 'PuTTY', 'GitHub', 'GitLab', 'VS Code'] },
     { groupName: 'Hardware', skills: ['Microcontrollers', 'Microcomputers (Raspberry Pi)', 'Cisco Switches'] },
   ],
   experience: [
@@ -47,11 +47,11 @@ export const resume: Resume = {
       location: `South Australia`,
       startDate: '2026-05',
       endDate: '2026-07',
-      technologies: ['SvelteKit', 'NodeJS'],
+      technologies: ['SvelteKit', 'Node.js'],
       highlights: [
-        `Assisting in developing and implementing cybersecurity solutions for enterprise clients`,
-        `Working with SvelteKit and NodeJS to deliver operational outcomes`,
-        `Collaborating with cybersecurity engineers and consultants to deliver client projects`,
+        `Assisted in developing and implementing cybersecurity solutions for enterprise clients`,
+        `Worked with SvelteKit and Node.js to deliver operational outcomes`,
+        `Collaborated with cybersecurity engineers and consultants to deliver client projects`,
       ],
     },
     {

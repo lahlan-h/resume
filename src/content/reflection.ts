@@ -19,7 +19,7 @@ export const reflection: Reflection = {
       heading: `What did I expect before I started?`,
       placeholderPrompt: 'What you expected of the internship, the work and yourself before starting.',
       paragraphs: [
-        `Before starting at CyberCX I expected the stereotypical workplace I’ve seen online. I expected to be given simple jobs in bug fixes, documentation. I expected my Information Security sub-major to be utilised more than my coding abilities, since the company was cybersecurity focused. I expected a very formal workplace, with structure.`,
+        `Before starting at CyberCX I expected the stereotypical workplace I’ve seen online. I expected to be given simple jobs in bug fixes and documentation. I expected my Information Security sub-major to be utilised more than my coding abilities, since the company was cybersecurity focused. I expected a very formal workplace, with structure.`,
       ],
     },
     {
@@ -27,7 +27,7 @@ export const reflection: Reflection = {
       heading: `What was it really like?`,
       placeholderPrompt: 'What the internship was actually like, compared with those expectations.',
       paragraphs: [
-        `In reality, the company was a lot more laid-back than expected. My boss had a small, agile team and gave me space to complete my tasks. Instead of doing simple bug fixes and documentation, as I expected, I was actually assigned to develop the team's internal tooling and to talk to stakeholders who directly utilise it.`,
+        `In reality, the company was a lot more laid-back than expected. My boss had a small, agile team and gave me space to complete my tasks. Instead of doing simple bug fixes and documentation, as I expected, I was actually assigned to develop the team’s internal tooling and to talk to stakeholders who directly utilise it.`,
       ],
     },
     {
@@ -35,7 +35,7 @@ export const reflection: Reflection = {
       heading: `What were the key lessons, and why do they matter?`,
       placeholderPrompt: 'The lessons that mattered most and the reason each one matters.',
       paragraphs: [
-        `A key takeaway from my time at CyberCX is that people have very little time for excuses. If I ever made a mistake, this was something people didn’t want to hear; they wanted quick, concise answers. Rather than why that mistake was made, a simple apology and moving forward showed more professionalism. Another key lesson I learned was simply talking to people I normally wouldn’t speak to; this broadened my network and allowed me to lean on others for expertise, advice on how to approach something, or just to get coffee.`,
+        `A key takeaway from my time at CyberCX is that people have very little time for excuses. If I ever made a mistake, this was something people didn’t want to hear; they wanted quick, concise answers. Rather than explaining why that mistake was made, a simple apology and moving forward showed more professionalism. Another key lesson I learned was simply talking to people I normally wouldn’t speak to; this broadened my network and allowed me to lean on others for expertise, advice on how to approach something, or just to get coffee.`,
       ],
     },
     {
