@@ -35,7 +35,7 @@ export function AboutCard({ profile }: { profile: Profile }) {
           <ul className={styles.inlineList} aria-label="Badges">
             {profile.badges.map((badgeLabel) => (
               <li key={badgeLabel}>
-                <Badge>{badgeLabel}</Badge>
+                <Badge accentTone="green">{badgeLabel}</Badge>
               </li>
             ))}
           </ul>

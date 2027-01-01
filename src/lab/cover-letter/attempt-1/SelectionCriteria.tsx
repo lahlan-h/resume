@@ -8,7 +8,7 @@ export function SelectionCriteria({ starAnswers }: { starAnswers: StarAnswer[] }
   return (
     <section className={styles.criteria} aria-labelledby={CRITERIA_LIST_ELEMENT_ID}>
       <GutterRow>
-        <h2 id={CRITERIA_LIST_ELEMENT_ID} className={styles.criteriaTitle} tabIndex={-1}>
+        <h2 id={CRITERIA_LIST_ELEMENT_ID} className={`heading-label ${styles.criteriaTitle}`} tabIndex={-1}>
           Selection criteria
         </h2>
         <ol className={styles.criteriaList}>

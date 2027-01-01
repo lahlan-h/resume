@@ -29,27 +29,32 @@ function placeEntriesInEveryYear(entries: TimelineEntry[]): { year: number; plac
 
 export function CentredTimeline({ entries }: { entries: TimelineEntry[] }) {
   return (
-    <section className={styles.timeline} aria-label="Timeline">
-      {placeEntriesInEveryYear(entries).map(({ year, placedEntries }) => (
-        <section key={year} className={styles.yearGroup} aria-labelledby={`timeline-year-${year}`}>
-          <h2 id={`timeline-year-${year}`} className="timeline-year-marker">
-            {year}
-          </h2>
-          {placedEntries.length > 0 && (
-            <ol className={styles.entries}>
-              {placedEntries.map(({ entry, side, rowWithinYear }) => (
-                <li
-                  key={`${entry.date}-${entry.title}`}
-                  className={`${styles.entry} ${styles[side]} tone-${ACCENT_TONE_BY_TIMELINE_ENTRY_TYPE[entry.type]}`}
-                  style={{ '--row-within-year': rowWithinYear } as CSSProperties}
-                >
-                  <OpenEntryCard entry={entry} />
-                </li>
-              ))}
-            </ol>
-          )}
-        </section>
-      ))}
+    <section className={styles.timelineSection} aria-labelledby="timeline-heading">
+      <h2 id="timeline-heading" className={`heading-label ${styles.timelineHeading}`}>
+        Timeline
+      </h2>
+      <div className={styles.timeline}>
+        {placeEntriesInEveryYear(entries).map(({ year, placedEntries }) => (
+          <section key={year} className={styles.yearGroup} aria-labelledby={`timeline-year-${year}`}>
+            <h3 id={`timeline-year-${year}`} className="timeline-year-marker">
+              {year}
+            </h3>
+            {placedEntries.length > 0 && (
+              <ol className={styles.entries}>
+                {placedEntries.map(({ entry, side, rowWithinYear }) => (
+                  <li
+                    key={`${entry.date}-${entry.title}`}
+                    className={`${styles.entry} ${styles[side]} tone-${ACCENT_TONE_BY_TIMELINE_ENTRY_TYPE[entry.type]}`}
+                    style={{ '--row-within-year': rowWithinYear } as CSSProperties}
+                  >
+                    <OpenEntryCard entry={entry} />
+                  </li>
+                ))}
+              </ol>
+            )}
+          </section>
+        ))}
+      </div>
     </section>
   )
 }

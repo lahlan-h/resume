@@ -1,3 +1,13 @@
+.timelineSection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.timelineHeading {
+  text-align: center;
+}
+
 .timeline {
   --gap-beside-line: var(--space-7);
   --line-centre: 50%;
@@ -114,6 +124,10 @@
 }
 
 @media (max-width: 720px) {
+  .timelineHeading {
+    text-align: left;
+  }
+
   .timeline {
     --gap-beside-line: var(--space-5);
     --line-centre: calc(var(--timeline-marker-size) / 2);

@@ -32,7 +32,7 @@ export function OpenEntryCard({ entry }: { entry: TimelineEntry }) {
               {entry.icon}
             </span>
           )}
-          <h3 id={titleId} className={styles.title}>{entry.title}</h3>
+          <h4 id={titleId} className={styles.title}>{entry.title}</h4>
         </div>
       </header>
       {entry.blurb ? (

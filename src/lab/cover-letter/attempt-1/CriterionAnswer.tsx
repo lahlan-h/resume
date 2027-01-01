@@ -44,14 +44,14 @@ export function CriterionAnswer({ starAnswer, criterionNumber, criterionCount }:
           {criterionNumber > 1 && (
             <li>
               <button type="button" className={styles.jumpButton} onClick={() => jumpToSection(criterionElementId(criterionNumber - 1))}>
-                Previous criterion
+                {`Previous: criterion ${criterionNumber - 1}`}
               </button>
             </li>
           )}
           {criterionNumber < criterionCount && (
             <li>
               <button type="button" className={styles.jumpButton} onClick={() => jumpToSection(criterionElementId(criterionNumber + 1))}>
-                Next criterion
+                {`Next: criterion ${criterionNumber + 1}`}
               </button>
             </li>
           )}

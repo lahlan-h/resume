@@ -19,6 +19,7 @@
 
 .title {
   min-width: 0;
+  font-size: var(--font-size-display-3);
 }
 
 .icon {

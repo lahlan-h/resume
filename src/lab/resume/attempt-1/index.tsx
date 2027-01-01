@@ -1,11 +1,13 @@
 import { useId, type ReactNode } from 'react'
 import { Badge } from '../../../components/Badge'
+import { PixelButton } from '../../../components/PixelButton'
 import { PixelCard } from '../../../components/PixelCard'
 import { Placeholder } from '../../../components/Placeholder'
 import { RichText } from '../../../components/RichText'
 import { profile } from '../../../content/profile'
 import { resume } from '../../../content/resume'
 import type { RichTextString } from '../../../content/types'
+import { assetUrl } from '../../../lib/assetUrl'
 import { formatDateRange, type YearMonth } from '../../../lib/dates'
 import styles from './ResumeSheet.module.css'
 
@@ -19,7 +21,7 @@ function ResumeSection({ heading, children }: { heading: string; children: React
   const headingId = useId()
   return (
     <section className={styles.section} aria-labelledby={headingId}>
-      <h2 id={headingId} className={styles.sectionHeading}>
+      <h2 id={headingId} className={`heading-label ${styles.sectionHeading}`}>
         {heading}
       </h2>
       {children}
@@ -93,14 +95,32 @@ function ResumeItem({
 }
 
 export default function ResumeSheetPage() {
+  const { downloadableResumeFile } = resume
   return (
     <PixelCard className={styles.sheet}>
       <header className={styles.sheetHeader}>
-        <h1>{profile.fullName}</h1>
-        <ul className={styles.profileLinks} aria-label="Profile links">
+        <h1>
+          {profile.fullName}
+          <span className="visually-hidden">, resume</span>
+        </h1>
+        <ul className={styles.downloadAndProfileLinks} aria-label="Resume download and profile links">
+          <li>
+            {downloadableResumeFile ? (
+              <PixelButton
+                externalUrl={assetUrl(downloadableResumeFile.filePathInsidePublicFolder)}
+                downloadAsFileName={downloadableResumeFile.fileNameWhenDownloaded}
+              >
+                Download resume (PDF)
+              </PixelButton>
+            ) : (
+              <Placeholder prompt="Resume PDF for download" />
+            )}
+          </li>
           {profile.links.map((link) => (
             <li key={link.url}>
-              <a href={link.url}>{link.label}</a>
+              <PixelButton variant="secondary" externalUrl={link.url}>
+                {link.label}
+              </PixelButton>
             </li>
           ))}
         </ul>

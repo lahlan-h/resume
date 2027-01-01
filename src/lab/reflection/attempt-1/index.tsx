@@ -9,6 +9,8 @@ import styles from './LongRead.module.css'
 
 const CONTENTS_ID = 'contents'
 const REFERENCES_HEADING_ID = 'references-heading'
+/** Stands in for a number, so the unnumbered contents link lines up with the numbered ones. */
+const NON_BREAKING_SPACE = '\u00a0'
 const PHOTO_PLACEHOLDERS: null[] = [null, null, null]
 
 const headingIdFor = (sectionAnchorId: string) => `${sectionAnchorId}-heading`
@@ -20,15 +22,6 @@ function photosInGapAfterAnswer(answerIndex: number): (Photo | null)[] {
   return photos.filter((_, photoIndex) => Math.floor(((photoIndex + 0.5) * gapCount) / photos.length) === answerIndex)
 }
 
-function QuestionNumber({ questionNumber }: { questionNumber: number }) {
-  return (
-    <span className={styles.questionNumber}>
-      <span className="visually-hidden">Question </span>
-      {questionNumber}
-    </span>
-  )
-}
-
 export default function LongReadReflection() {
   const { sections, references } = reflection
   return (
@@ -36,7 +29,7 @@ export default function LongReadReflection() {
       <header className={styles.articleHeader}>
         <h1 id="reflection-title">Internship reflection</h1>
         <nav id={CONTENTS_ID} className={styles.contents} aria-labelledby="contents-label" tabIndex={-1}>
-          <p id="contents-label" className="mono-label">
+          <p id="contents-label" className="mono-label heading-label">
             Contents
           </p>
           <ol className={styles.contentsList} role="list">
@@ -48,6 +41,12 @@ export default function LongReadReflection() {
                 <JumpLink targetElementId={headingIdFor(section.anchorId)}>{section.heading}</JumpLink>
               </li>
             ))}
+            <li className={styles.contentsItem}>
+              <span className={styles.questionNumber} aria-hidden="true">
+                {NON_BREAKING_SPACE}
+              </span>
+              <JumpLink targetElementId={REFERENCES_HEADING_ID}>References</JumpLink>
+            </li>
           </ol>
         </nav>
       </header>
@@ -62,8 +61,11 @@ export default function LongReadReflection() {
             aria-labelledby={headingIdFor(section.anchorId)}
           >
             <div className={styles.numberedHeading}>
-              <QuestionNumber questionNumber={sectionIndex + 1} />
+              <span className={styles.questionNumber} aria-hidden="true">
+                {sectionIndex + 1}
+              </span>
               <h2 id={headingIdFor(section.anchorId)} tabIndex={-1}>
+                <span className="visually-hidden">Question {sectionIndex + 1}: </span>
                 {section.heading}
               </h2>
             </div>
@@ -84,7 +86,7 @@ export default function LongReadReflection() {
       })}
 
       <section className={styles.articleSection} aria-labelledby={REFERENCES_HEADING_ID}>
-        <h2 id={REFERENCES_HEADING_ID} tabIndex={-1}>
+        <h2 id={REFERENCES_HEADING_ID} className="heading-label" tabIndex={-1}>
           References
         </h2>
         {references.length > 0 ? (

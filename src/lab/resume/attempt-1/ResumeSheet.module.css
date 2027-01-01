@@ -8,20 +8,20 @@
 .sheetHeader {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-3) var(--space-5);
   padding: var(--space-6) var(--sheet-inline-padding);
 }
 
-.profileLinks {
+.downloadAndProfileLinks {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
+  align-items: center;
+  gap: var(--space-3);
   margin: 0;
   padding: 0;
   list-style: none;
-  font-family: var(--font-mono);
 }
 
 .section {
@@ -42,7 +42,7 @@
 
 .item + .item {
   padding-top: var(--space-5);
-  border-top: var(--border-width) solid var(--color-surface-raised);
+  border-top: var(--border-width) solid var(--color-quiet-rule);
 }
 
 .itemHeader {
@@ -78,10 +78,11 @@
   white-space: nowrap;
 }
 
+/* Wider than running prose: most dot points are one line, and a narrower list would push single words onto a second. */
 .dotPoints {
   display: grid;
   gap: var(--space-1);
-  max-width: var(--prose-width);
+  max-width: 68ch;
   margin: 0;
   padding-left: var(--space-5);
   list-style: square;
@@ -124,7 +125,6 @@
 /* Product names keep their own capitals, and a long one wraps instead of widening a phone screen. */
 .skillChips :global(.badge) {
   border-color: var(--color-text-muted);
-  font-size: var(--font-size-small);
   letter-spacing: 0;
   text-transform: none;
   white-space: normal;
@@ -148,5 +148,15 @@
   .itemDates {
     grid-column: auto;
     grid-row: auto;
+  }
+}
+
+@media print {
+  .downloadAndProfileLinks {
+    display: none;
+  }
+
+  .item {
+    break-inside: avoid;
   }
 }

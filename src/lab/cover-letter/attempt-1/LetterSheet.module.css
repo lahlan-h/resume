@@ -2,7 +2,6 @@
   --letter-gutter-width: 112px;
   --letter-gutter-gap: var(--space-5);
   --letter-sheet-padding: var(--space-8);
-  --letter-quiet-rule-color: color-mix(in srgb, var(--color-border) 24%, var(--color-surface));
   /* The text column is exactly as wide as shared prose, so paragraphs and placeholders end on one edge. */
   max-width: calc(
     var(--letter-gutter-width) + var(--letter-gutter-gap) + var(--prose-width) + 2 * var(--letter-sheet-padding) + 2 *
@@ -50,6 +49,7 @@
 .letterheadName {
   font-family: var(--font-display);
   font-size: var(--font-size-display-1);
+  font-weight: var(--font-weight-display);
   line-height: var(--line-height-display);
 }
 
@@ -97,6 +97,13 @@
   overflow-wrap: anywhere;
 }
 
+/* A thumb-sized target; the negative margin keeps the row as tall as the ones above it. */
+.advertisementLink {
+  display: inline-block;
+  margin-block: -10px;
+  padding-block: 10px;
+}
+
 .positionTitle {
   font-size: var(--font-size-body-large);
   font-weight: 600;
@@ -110,12 +117,11 @@
 
 .criteriaTitle {
   font-size: var(--font-size-display-2);
-  scroll-margin-top: var(--space-9);
 }
 
 .criteriaList {
   display: grid;
-  gap: var(--space-1);
+  gap: 0;
   margin: var(--space-4) 0 0;
   padding: 0;
   list-style: none;
@@ -131,11 +137,13 @@
 .criteriaListNumber {
   font-family: var(--font-display);
   font-size: var(--font-size-display-4);
+  font-weight: var(--font-weight-display);
   color: var(--color-accent-green);
 }
 
 .jumpButton {
-  padding: var(--space-1) 0;
+  min-height: 44px;
+  padding: 10px 0;
   border: 0;
   background: none;
   color: var(--color-accent-cyan);
@@ -172,8 +180,7 @@
   display: grid;
   gap: var(--space-6);
   padding-top: var(--space-7);
-  border-top: var(--border-width) solid var(--letter-quiet-rule-color);
-  scroll-margin-top: var(--space-9);
+  border-top: var(--border-width) solid var(--color-quiet-rule);
 }
 
 .criterion:focus-visible {
@@ -188,11 +195,12 @@
   border: var(--border-width) solid var(--color-accent-green);
   font-family: var(--font-display);
   font-size: var(--font-size-display-3);
+  font-weight: var(--font-weight-display);
   line-height: 1;
   color: var(--color-accent-green);
 }
 
-/* Criteria run to thirty words, which the pixel font makes hard to read, so they use the body font. */
+/* Criteria run to thirty words, too long for the heading typeface, so they use the body font. */
 .criterionHeading {
   font-family: var(--font-body);
   font-size: 1.25rem;
@@ -205,10 +213,15 @@
   line-height: inherit;
 }
 
+/* Two classes, so this wins over the shared .mono-label colour whatever order the stylesheets load in. */
+.gutterRow .starLabel {
+  color: var(--color-accent-green);
+}
+
 .criterionMoves {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-1) var(--space-5);
+  gap: 0 var(--space-5);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -217,13 +230,14 @@
 /* ---------- Closing ---------- */
 .closing {
   padding-top: var(--space-7);
-  border-top: var(--border-width) solid var(--letter-quiet-rule-color);
+  border-top: var(--border-width) solid var(--color-quiet-rule);
 }
 
 .closingName {
   margin-top: var(--space-6);
   font-family: var(--font-display);
   font-size: var(--font-size-display-3);
+  font-weight: var(--font-weight-display);
   line-height: var(--line-height-display);
 }
 
@@ -274,6 +288,15 @@
     gap: var(--space-6);
   }
 
+  .criterionMoves {
+    row-gap: var(--space-2);
+  }
+
+  /* Keeps the whole ring below the sticky link row, which is closer to a jump target here. */
+  .criterion:focus-visible {
+    outline-offset: var(--space-1);
+  }
+
   .criterion,
   .closing {
     padding-top: var(--space-6);
@@ -283,5 +306,38 @@
 @media (max-width: 400px) {
   .page {
     --letter-sheet-padding: var(--space-4);
+  }
+}
+
+@media print {
+  /* Blocks, not grids: Chrome overlaps grid rows after a page break, and strands labels away from their text. */
+  .letterBody,
+  .criteria,
+  .criterion,
+  .gutterRow {
+    display: block;
+  }
+
+  .letterBody > * + *,
+  .criteria > * + *,
+  .criterion > * + * {
+    margin-top: var(--space-6);
+  }
+
+  .gutter {
+    margin-bottom: var(--space-2);
+    break-after: avoid;
+  }
+
+  .criterionHeading {
+    break-inside: avoid;
+  }
+
+  .closingName {
+    break-before: avoid;
+  }
+
+  .criterionMoves {
+    display: none;
   }
 }

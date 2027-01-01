@@ -26,7 +26,7 @@ export function JobDetails({ jobAdvertisement }: { jobAdvertisement: CoverLetter
         <div className={styles.gutterRow}>
           <dt className="mono-label">Source</dt>
           <dd className={styles.jobDetail}>
-            <a href={jobAdvertisement.sourceUrl}>View the job advertisement</a>
+            <a className={styles.advertisementLink} href={jobAdvertisement.sourceUrl}>View the job advertisement</a>
           </dd>
         </div>
       )}
