@@ -116,7 +116,7 @@ function ProjectsPanel() {
           <LogEntry
             key={`${item.startDate}-${item.projectName}`}
             title={item.projectName}
-            subtitle={item.roleTitle}
+            subtitle={item.projectKind}
             startDate={item.startDate}
             endDate={item.endDate}
           >

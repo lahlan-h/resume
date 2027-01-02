@@ -81,7 +81,7 @@ export default function DateRailResumePage() {
             <DatedRailItem
               key={`${project.startDate}-${project.projectName}`}
               title={project.projectName}
-              subtitle={project.roleTitle}
+              subtitle={project.projectKind}
               startDate={project.startDate}
               endDate={project.endDate}
               accentTone="cyan"

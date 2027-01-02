@@ -216,9 +216,9 @@ export default function ResumePrintout() {
                 startDate={projectItem.startDate}
                 endDate={projectItem.endDate}
               >
-                {projectItem.roleTitle && (
-                  <FactRow factName="Role">
-                    <strong className={styles.prominentValue}>{projectItem.roleTitle}</strong>
+                {projectItem.projectKind && (
+                  <FactRow factName="Kind">
+                    <strong className={styles.prominentValue}>{projectItem.projectKind}</strong>
                   </FactRow>
                 )}
                 <FactRow factName="Technologies" valueKind="long">

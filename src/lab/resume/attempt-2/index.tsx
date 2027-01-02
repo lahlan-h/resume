@@ -109,7 +109,7 @@ export default function SidebarSplitResume() {
             <ResumeEntryCard
               key={`${projectItem.startDate}-${projectItem.projectName}`}
               title={projectItem.projectName}
-              subtitle={projectItem.roleTitle}
+              subtitle={projectItem.projectKind}
               startDate={projectItem.startDate}
               endDate={projectItem.endDate}
               technologies={projectItem.technologies}

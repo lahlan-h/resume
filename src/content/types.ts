@@ -28,7 +28,10 @@ export type Profile = {
 export type TimelineEntryType = 'project' | 'experience' | 'random'
 
 export type TimelineEntry = {
+  /** The month it happened, or the month it started when endDate is set. */
   date: YearMonth
+  /** Only for something that ran longer than a month: the month it finished, or 'present' while it is still going. */
+  endDate?: YearMonth | 'present'
   type: TimelineEntryType
   title: string
   /** Optional single character or emoji shown beside the title. */
@@ -43,6 +46,8 @@ export type EducationItem = {
   institution: string
   startDate: YearMonth
   endDate?: YearMonth
+  /** True while endDate is still in the future: the page writes "(expected)" after it. */
+  endDateIsExpected?: boolean
   details: RichTextString[]
 }
 
@@ -60,7 +65,8 @@ export type ExperienceItem = {
 
 export type ProjectItem = {
   projectName: string
-  roleTitle?: string
+  /** What sort of project it was, shown under the name: for example 'Capstone Project' or 'Personal Project'. */
+  projectKind?: string
   startDate: YearMonth
   endDate?: YearMonth
   technologies: string[]

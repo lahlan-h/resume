@@ -13,8 +13,13 @@ import styles from './ResumeSheet.module.css'
 
 const HIGHLIGHTS_PLACEHOLDER_PROMPT = 'Dot points: what you did and the outcome.'
 
-function sortByStartDateNewestFirst<DatedItem extends { startDate: YearMonth }>(items: DatedItem[]): DatedItem[] {
-  return [...items].sort((first, second) => second.startDate.localeCompare(first.startDate))
+/** Anything still going first, then the latest to finish, then the latest to start. */
+function sortMostRecentFirst<DatedItem extends { startDate: YearMonth; endDate?: YearMonth }>(
+  items: DatedItem[],
+): DatedItem[] {
+  const monthAfterEveryRealEndDate = '9999-12'
+  const sortKey = (item: DatedItem) => `${item.endDate ?? monthAfterEveryRealEndDate} ${item.startDate}`
+  return [...items].sort((first, second) => sortKey(second).localeCompare(sortKey(first)))
 }
 
 function ResumeSection({ heading, children }: { heading: string; children: ReactNode }) {
@@ -48,6 +53,7 @@ type ResumeItemProps = {
   location?: string
   startDate: YearMonth
   endDate?: YearMonth
+  endDateIsExpected?: boolean
   technologies?: string[]
   dotPoints: RichTextString[]
   dotPointsPlaceholderPrompt: string
@@ -59,6 +65,7 @@ function ResumeItem({
   location,
   startDate,
   endDate,
+  endDateIsExpected = false,
   technologies = [],
   dotPoints,
   dotPointsPlaceholderPrompt,
@@ -76,6 +83,7 @@ function ResumeItem({
         )}
         <time className={styles.itemDates} dateTime={startDate}>
           {formatDateRange(startDate, endDate)}
+          {endDateIsExpected && ' (expected)'}
         </time>
       </header>
       {technologies.length > 0 && <SkillChips skills={technologies} accessibleName="Technologies" />}
@@ -127,13 +135,14 @@ export function ResumePage() {
       </header>
 
       <ResumeSection heading="Education">
-        {sortByStartDateNewestFirst(resume.education).map((educationItem) => (
+        {sortMostRecentFirst(resume.education).map((educationItem) => (
           <ResumeItem
             key={`${educationItem.startDate}-${educationItem.qualification}`}
             title={educationItem.qualification}
             subtitle={educationItem.institution}
             startDate={educationItem.startDate}
             endDate={educationItem.endDate}
+            endDateIsExpected={educationItem.endDateIsExpected}
             dotPoints={educationItem.details}
             dotPointsPlaceholderPrompt="Details: majors, results or awards."
           />
@@ -154,7 +163,7 @@ export function ResumePage() {
       </ResumeSection>
 
       <ResumeSection heading="Experience">
-        {sortByStartDateNewestFirst(resume.experience).map((experienceItem) => (
+        {sortMostRecentFirst(resume.experience).map((experienceItem) => (
           <ResumeItem
             key={`${experienceItem.startDate}-${experienceItem.roleTitle}-${experienceItem.organisation}`}
             title={experienceItem.roleTitle}
@@ -170,11 +179,11 @@ export function ResumePage() {
       </ResumeSection>
 
       <ResumeSection heading="Projects">
-        {sortByStartDateNewestFirst(resume.projects).map((projectItem) => (
+        {sortMostRecentFirst(resume.projects).map((projectItem) => (
           <ResumeItem
             key={`${projectItem.startDate}-${projectItem.projectName}`}
             title={projectItem.projectName}
-            subtitle={projectItem.roleTitle}
+            subtitle={projectItem.projectKind}
             startDate={projectItem.startDate}
             endDate={projectItem.endDate}
             technologies={projectItem.technologies}

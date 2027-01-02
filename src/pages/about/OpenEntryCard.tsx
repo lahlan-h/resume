@@ -5,13 +5,19 @@ import { PixelCard } from '../../components/PixelCard'
 import { Placeholder } from '../../components/Placeholder'
 import { RichText } from '../../components/RichText'
 import type { TimelineEntry, TimelineEntryType } from '../../content/types'
-import { formatYearMonth } from '../../lib/dates'
+import { formatDateRange, formatYearMonth } from '../../lib/dates'
 import styles from './OpenEntryCard.module.css'
 
 const ENTRY_TYPE_LABELS: Record<TimelineEntryType, string> = {
   project: 'Project',
   experience: 'Experience',
   random: 'Random stuff',
+}
+
+/** 'Aug 2023' for a single month, 'Oct 2026 – Nov 2026' for a span, 'Aug 2026 – Present' while still going. */
+function formatTimelineEntryDates({ date, endDate }: TimelineEntry): string {
+  if (endDate === undefined) return formatYearMonth(date)
+  return formatDateRange(date, endDate === 'present' ? undefined : endDate)
 }
 
 /** Takes its accent colour from the tone class on the timeline item around it. */
@@ -23,7 +29,7 @@ export function OpenEntryCard({ entry }: { entry: TimelineEntry }) {
         <div className="timeline-entry-card__meta">
           <Badge>{ENTRY_TYPE_LABELS[entry.type]}</Badge>
           <time className="mono-label" dateTime={entry.date}>
-            {formatYearMonth(entry.date)}
+            {formatTimelineEntryDates(entry)}
           </time>
         </div>
         <div className={styles.titleRow}>
