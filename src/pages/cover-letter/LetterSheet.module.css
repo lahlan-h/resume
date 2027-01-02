@@ -2,12 +2,6 @@
   --letter-gutter-width: 112px;
   --letter-gutter-gap: var(--space-5);
   --letter-sheet-padding: var(--space-8);
-  /* The text column is exactly as wide as shared prose, so paragraphs and placeholders end on one edge. */
-  max-width: calc(
-    var(--letter-gutter-width) + var(--letter-gutter-gap) + var(--prose-width) + 2 * var(--letter-sheet-padding) + 2 *
-      var(--border-width-chunky)
-  );
-  margin: 0 auto;
 }
 
 .page .sheet {
@@ -66,8 +60,14 @@
 }
 
 /* ---------- Gutter and text column ---------- */
+/*
+ * The letter is one column centred in a sheet as wide as every other page's card. Its text column is exactly
+ * as wide as shared prose, so paragraphs and placeholders end on one edge.
+ */
 .letterBody {
   display: grid;
+  grid-template-columns: minmax(0, calc(var(--letter-gutter-width) + var(--letter-gutter-gap) + var(--prose-width)));
+  justify-content: center;
   gap: var(--space-7);
   padding: var(--space-7) var(--letter-sheet-padding) var(--space-8);
 }

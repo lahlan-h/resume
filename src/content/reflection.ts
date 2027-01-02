@@ -6,7 +6,8 @@ import type { Reflection } from './types'
  *   - paragraphs holds the answer: each paragraph is one piece of text between backticks (`like this`),
  *     followed by a comma. Inside the backticks you can type apostrophes and quotation marks freely.
  *   - Use *asterisks* for italics and [link text](https://example.com) for links.
- *   - Leave anchorId alone: the page uses it to jump to the section.
+ *   - Leave anchorId alone: the page uses it to tell the sections apart.
+ *   - The page shows no photos until you add some: there is no placeholder for them.
  *   - photos, one per line:
  *       { imagePathInsidePublicFolder: 'images/example.jpg', altText: `What the photo shows`, caption: `Optional caption` },
  *     with the image file saved under public/images/.

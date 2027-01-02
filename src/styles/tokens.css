@@ -65,7 +65,8 @@
   --focus-ring: 3px solid var(--color-accent-amber);
 
   /* Layout */
-  --content-width: 1120px;
+  /* Every page's card fills this, so the four pages share one card width. */
+  --content-width: 1280px;
   /* ch is the width of a zero, wider than an average letter: 60ch holds about 75 to 80 characters a line. */
   --prose-width: 60ch;
   /* Space kept free at the top when the page scrolls to a jump target or a focused control, so the sticky header never covers it. */

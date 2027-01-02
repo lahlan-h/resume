@@ -1,17 +1,15 @@
-/* One reading column. Question numbers hang in the sheet's left margin so every heading and line shares one edge. */
+/*
+ * One reading column, centred in a sheet as wide as every other page's card.
+ * Question numbers hang in the column's left margin so every heading and line shares one edge.
+ */
 .sheet {
   --sheet-padding-inline: var(--space-9);
   /* About 75 characters of body text a line. --prose-width is the upper limit, reached only where the text is smaller. */
   --reading-column-width: min(40rem, var(--prose-width));
-  /* Makes a 24px line of link text a 44px tap target. Negative margins of the same size keep the spacing around it. */
-  --tap-target-padding: 10px;
   font-size: var(--font-size-body-large);
 }
 
 .sheet:global(.pixel-card) {
-  width: fit-content;
-  max-width: 100%;
-  margin-inline: auto;
   padding: var(--space-8) var(--sheet-padding-inline);
 }
 
@@ -21,10 +19,7 @@
   grid-template-columns: minmax(0, 1fr);
   width: var(--reading-column-width);
   max-width: 100%;
-}
-
-.articleHeader {
-  gap: var(--space-6);
+  margin-inline: auto;
 }
 
 .articleHeader h1 {
@@ -32,32 +27,8 @@
   border-bottom: var(--border-chunky);
 }
 
-.contents {
-  display: grid;
-  gap: var(--space-4);
-}
-
-.contentsList {
-  display: grid;
-  margin: calc(var(--tap-target-padding) * -1) 0;
-  padding: 0;
-  list-style: none;
-}
-
-.contentsItem a,
-.jumpRow a {
-  display: inline-block;
-  padding-block: var(--tap-target-padding);
-}
-
-.contentsItem,
 .numberedHeading {
   position: relative;
-}
-
-.contentsItem {
-  font-size: var(--font-size-body);
-  line-height: 1.5;
 }
 
 .questionNumber {
@@ -65,19 +36,10 @@
   right: 100%;
   margin-right: var(--space-5);
   font-family: var(--font-display);
-  font-weight: var(--font-weight-display);
-  color: var(--color-accent-green);
-}
-
-.contentsItem .questionNumber {
-  padding-top: var(--tap-target-padding);
-  font-size: var(--font-size-display-3);
-  line-height: 24px;
-}
-
-.numberedHeading .questionNumber {
   font-size: var(--font-size-display-2);
+  font-weight: var(--font-weight-display);
   line-height: var(--line-height-display);
+  color: var(--color-accent-green);
 }
 
 .articleSection {
@@ -105,17 +67,6 @@
   gap: var(--space-5);
   text-wrap: pretty;
   overflow-wrap: anywhere;
-}
-
-.jumpRow {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: var(--space-1) var(--space-5);
-  margin-block: calc(var(--tap-target-padding) * -1);
-  font-family: var(--font-mono);
-  font-size: var(--font-size-small);
-  line-height: 24px;
 }
 
 /* APA 7 hanging indent */
@@ -150,24 +101,14 @@
     padding-block: var(--space-6);
   }
 
-  .articleHeader {
-    gap: var(--space-5);
-  }
-
   .articleHeader h1 {
     padding-bottom: var(--space-5);
   }
 
-  /* No margin to hang numbers in: they move inside the column. */
+  /* No margin to hang numbers in: they move inside the column, above their heading. */
   .questionNumber {
     position: static;
     margin-right: 0;
-  }
-
-  .contentsItem {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    gap: var(--space-3);
   }
 
   .numberedHeading {
@@ -175,19 +116,7 @@
     gap: var(--space-2);
   }
 
-  /* The number sits above its heading here. Jumps land on the heading, so keep room for the number's line and the gap. */
-  .numberedHeading h2 {
-    scroll-margin-top: calc(var(--font-size-display-2) * var(--line-height-display) + var(--space-2));
-  }
-
   .articleSection {
     gap: var(--space-5);
-  }
-}
-
-/* Jump links do nothing on paper. */
-@media print {
-  .jumpRow {
-    display: none;
   }
 }

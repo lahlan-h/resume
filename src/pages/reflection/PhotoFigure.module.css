@@ -18,17 +18,6 @@
   object-fit: contain;
 }
 
-.photoPlaceholder {
-  display: grid;
-  aspect-ratio: 3 / 2;
-}
-
-.photoPlaceholder :global(.placeholder) {
-  align-content: center;
-  justify-items: center;
-  text-align: center;
-}
-
 .photoFigure figcaption {
   margin-top: 0;
   line-height: 1.6;
