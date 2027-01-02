@@ -1,5 +1,4 @@
 import { PixelCard } from '../../components/PixelCard'
-import { Placeholder } from '../../components/Placeholder'
 import { Prose, RichText } from '../../components/RichText'
 import { reflection } from '../../content/reflection'
 import type { Photo } from '../../content/types'
@@ -48,11 +47,11 @@ export function ReflectionPage() {
         </section>
       ))}
 
-      <section className={styles.articleSection} aria-labelledby={REFERENCES_HEADING_ID}>
-        <h2 id={REFERENCES_HEADING_ID} className="heading-label">
-          References
-        </h2>
-        {references.length > 0 ? (
+      {references.length > 0 && (
+        <section className={styles.articleSection} aria-labelledby={REFERENCES_HEADING_ID}>
+          <h2 id={REFERENCES_HEADING_ID} className="heading-label">
+            References
+          </h2>
           <ul className={styles.referenceList} role="list">
             {references.map((reference) => (
               <li key={reference}>
@@ -60,10 +59,8 @@ export function ReflectionPage() {
               </li>
             ))}
           </ul>
-        ) : (
-          <Placeholder prompt="APA 7 reference list, in alphabetical order by first author." />
-        )}
-      </section>
+        </section>
+      )}
     </PixelCard>
   )
 }

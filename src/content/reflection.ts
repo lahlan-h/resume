@@ -12,6 +12,7 @@ import type { Reflection } from './types'
  *       { imagePathInsidePublicFolder: 'images/example.jpg', altText: `What the photo shows`, caption: `Optional caption` },
  *     with the image file saved under public/images/.
  *   - references, one APA 7 entry per line between backticks, in alphabetical order by first author.
+ *     The page has no References section while this list is empty; adding an entry brings the section back.
  */
 export const reflection: Reflection = {
   sections: [
