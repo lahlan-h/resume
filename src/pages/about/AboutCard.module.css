@@ -70,6 +70,9 @@
 }
 
 .aboutText {
+  /* Wider than the shared 60ch so the text keeps its share of the card on the wider page: about 90 characters a line. */
+  --prose-width: 72ch;
+
   font-size: var(--font-size-body-large);
   overflow-wrap: break-word;
 }

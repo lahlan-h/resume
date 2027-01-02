@@ -1,3 +1,11 @@
+/*
+ * The shared frame caps every page at --content-width. This page holds the two-column timeline,
+ * so it asks the frame for a little more room.
+ */
+:global(.site-main):has(.page) {
+  max-width: 1280px;
+}
+
 .page {
   display: grid;
   gap: var(--space-8);
